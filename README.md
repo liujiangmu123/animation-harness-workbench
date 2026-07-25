@@ -1,10 +1,10 @@
-# 动画 Harness 工作台
+# Auto Motion Self Harness
 
-这是一个建立在两个项目之上的新开发工作区：
+这是 Auto Motion 的后续开发仓库。仓库完整保留两个独立源码项目，但它们不是两个平级的产品方向：
 
-- `storyboard-workbench/`：原 Codex 分镜台，负责项目、镜头、Attention、风格、运动、任务队列和验收。
-- `auto-motion/`：Auto Motion，负责 Codex/Claude Code 调度、单镜头动画代码生成、HyperFrames 渲染和 FFmpeg 合成。
+- `auto-motion/`：核心产品与后续优化主体，负责自动拆镜、模型调度、单镜头动画生成、渲染和整片合成。
+- `storyboard-workbench/`：完整保留的参考项目，为 Auto Motion 提供已经形成的 Attention、运动、风格、任务控制和验收能力。
 
-新的软件不把模型当作全能创作者，而是把模型放进一个可控制、可复现、可评测的 Self Harness 中。
+后续开发围绕整个 Auto Motion 展开。Storyboard Workbench 的有效能力按需提炼，通过工作区根目录的新模块或明确桥接层接入，不把 Auto Motion 重新做成两个软件的简单拼接。
 
-核心开发哲学见 `docs/SELF-HARNESS-ATTENTION-FIRST.md`。
+Auto Motion 不把模型当作全能创作者，而是把模型放进一个可控制、可复现、可评测的 Self Harness 中。核心设计哲学见 `docs/SELF-HARNESS-ATTENTION-FIRST.md`。

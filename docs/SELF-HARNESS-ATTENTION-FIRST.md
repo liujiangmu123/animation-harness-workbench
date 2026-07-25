@@ -1,4 +1,6 @@
-# Self Harness / Attention First 开发哲学
+# Auto Motion Self Harness / Attention First 设计哲学
+
+本文件约束 Auto Motion 整个软件的后续设计与开发。仓库同时保留 `auto-motion/` 和 `storyboard-workbench/` 两份完整源码，是为了让 Auto Motion 吸收后者已经验证过的能力，不代表两个项目是平级的产品主体。
 
 ## 1. 核心定义
 
@@ -48,7 +50,7 @@ Style 和 Skill 必须通过 AVTest 验证：同一模型、同一批任务，�
 ## 6. 推荐生产链
 
 ```text
-分镜台 UI
+Auto Motion 控制台
   -> Attention Plan / Shot Manifest
   -> 任务队列
   -> Claude Code 单镜头执行
@@ -60,11 +62,12 @@ Style 和 Skill 必须通过 AVTest 验证：同一模型、同一批任务，�
 
 ## 7. 对本工作区的开发约束
 
-1. `storyboard-workbench` 是控制平面，不被 Auto Motion 的脚本反向替代。
-2. `auto-motion` 的 Skills 和执行脚本作为执行层参考，逐步接入 Worker。
-3. 新功能优先服务 Attention Plan、manifest、可视化预览、日志和重试，不优先增加更多风格数量。
-4. 每次只实现一个可验证的小闭环：一个镜头从计划、执行、渲染到验收跑通后，再扩展到多镜头。
-5. Rust/Tauri 只在进程管理、桌面封装或跨平台发布成为实际瓶颈时引入；不是第一阶段的核心。
+1. Auto Motion 是整个软件的产品主体，也是后续分析、设计和开发对象。
+2. `auto-motion/` 是当前实现基础；`storyboard-workbench/` 完整保留，但定位为能力来源和独立参考代码，不作为另一个产品方向继续扩张。
+3. 从 Storyboard Workbench 吸收能力时，优先写入工作区根目录的新模块或明确桥接层，不破坏两个原项目的职责边界。
+4. 新功能优先服务 Attention Plan、manifest、可视化预览、日志和重试，不优先增加更多风格数量。
+5. 每次只实现一个可验证的小闭环：一个镜头从计划、执行、渲染到验收跑通后，再扩展到多镜头。
+6. Rust/Tauri 只在进程管理、桌面封装或跨平台发布成为实际瓶颈时引入；不是第一阶段的核心。
 
 ## 8. 成功标准
 
