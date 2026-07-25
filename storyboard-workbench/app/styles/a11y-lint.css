@@ -1,0 +1,61 @@
+/* 无障碍体检对话框专用样式。结构对齐 pacing.css,令牌复用 globals.css。 */
+
+.a11y-body { padding: 16px 22px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+.a11y-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.a11y-stat { padding: 10px 12px; background: #f7fafa; border: 1px solid var(--line); border-radius: 7px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.a11y-stat small { color: var(--muted); font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a11y-stat strong { font-size: 17px; font-weight: 760; color: var(--ink); font-variant-numeric: tabular-nums; }
+.a11y-stat-over { background: #fff2f2; border-color: #efc7c7; }
+.a11y-stat-over small, .a11y-stat-over strong { color: var(--danger); }
+
+/* —— 风格无障碍小节 —— */
+.a11y-style-section { display: flex; flex-direction: column; gap: 7px; }
+.a11y-hint { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.a11y-style-card { display: flex; flex-direction: column; gap: 8px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.a11y-style-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.a11y-style-name { font-size: 12px; font-weight: 750; color: var(--ink); }
+.a11y-grade { display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid; border-radius: 999px; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.a11y-grade-pass { color: #1d7a52; background: #e8f6ef; border-color: #cfeadd; }
+.a11y-grade-warn { color: #8a6d1a; background: #fdf7e9; border-color: #ecdcb2; }
+.a11y-grade-fail { color: var(--danger); background: #fff2f2; border-color: #efc7c7; }
+
+.a11y-swatch-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.a11y-swatch { display: inline-flex; align-items: center; gap: 5px; color: #4f5a5e; font-size: 10px; font-weight: 650; }
+.a11y-swatch-chip { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .12); }
+
+.a11y-style-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.a11y-style-notes li { color: #39454a; font-size: 11px; line-height: 1.6; padding-left: 12px; position: relative; }
+.a11y-style-notes li::before { content: '·'; position: absolute; left: 2px; color: var(--muted); }
+.a11y-style-advice { margin: 0; padding: 8px 10px; background: #fdf7e9; border: 1px solid #ecdcb2; border-radius: 6px; color: #6d5817; font-size: 11px; line-height: 1.7; }
+
+/* —— findings 分组列表(对齐 PacingDialog) —— */
+.a11y-pass { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 34px 20px; text-align: center; color: #1d7a52; background: #e8f6ef; border: 1px solid #cfeadd; border-radius: 7px; }
+.a11y-pass strong { font-size: 14px; font-weight: 720; }
+.a11y-pass span { max-width: 520px; color: #3f6f58; font-size: 11px; line-height: 1.7; }
+
+.a11y-group { display: flex; flex-direction: column; gap: 7px; }
+.a11y-group-title { margin: 2px 0 0; font-size: 12px; font-weight: 750; color: #49545a; }
+.a11y-finding-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.a11y-finding { display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.a11y-finding-error { background: #fff2f2; border-color: #efc7c7; }
+.a11y-finding-warn { background: #fdf7e9; border-color: #ecdcb2; }
+.a11y-finding-info { background: #eef5fb; border-color: #c9dff0; }
+
+.a11y-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.a11y-badge svg { flex: 0 0 auto; }
+.a11y-badge-error { color: var(--danger); }
+.a11y-badge-warn { color: var(--warning); }
+.a11y-badge-info { color: #2c5eb3; }
+
+.a11y-finding-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.a11y-finding-where { display: flex; align-items: baseline; gap: 8px; color: #39454a; font-size: 12px; }
+.a11y-finding-where b { font-weight: 750; }
+.a11y-finding-detail { margin: 0; color: #39454a; font-size: 12px; line-height: 1.6; word-break: break-word; }
+
+.a11y-footnote { position: sticky; bottom: 0; z-index: 2; margin: 0; padding: 11px 22px; background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+
+@media (max-width: 720px) {
+  .a11y-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .a11y-finding { flex-wrap: wrap; }
+}

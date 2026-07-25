@@ -1,0 +1,119 @@
+/* 封面工作坊：变体卡网格 + 168×94 小尺寸预览 + 抖音死亡区遮罩 + 编辑表单。令牌复用 globals.css。 */
+
+.coverlab-body { padding: 16px 22px 22px; display: flex; flex-direction: column; gap: 14px; max-height: 76vh; overflow: auto; }
+
+/* ---------- 顶部：说明 + 可发布性 ---------- */
+.coverlab-topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.coverlab-topbar > .button { flex: 0 0 auto; }
+.coverlab-intro { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.coverlab-motto { margin: 0; padding: 8px 12px; background: #f2fafb; border: 1px solid #c9e6ea; border-radius: 7px; color: #0d6c80; font-size: 11.5px; font-weight: 650; line-height: 1.6; }
+.coverlab-guard { margin: 0; color: var(--muted); font-size: 11px; }
+.coverlab-collection-info { margin: 0; display: flex; align-items: baseline; gap: 5px; color: #28616e; font-size: 11px; line-height: 1.6; }
+.coverlab-collection-info svg { flex: 0 0 auto; transform: translateY(1.5px); }
+
+/* ---------- 双预览：168×94 信息流 + 9:16 死亡区 ---------- */
+.coverlab-frames { display: flex; gap: 10px; align-items: flex-start; }
+.coverlab-thumb { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.coverlab-thumb figcaption { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.coverlab-frame { position: relative; overflow: hidden; border-radius: 4px; background: #313c41; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18); }
+/* 精确 168×94：YouTube 移动端搜索/推荐位缩略图实际尺寸（相对上传图缩小 ~87%） */
+.coverlab-frame-169 { width: 168px; height: 94px; }
+/* 9:16 竖版：高与 16:9 框对齐取 168px，宽 = 168 × 9/16 = 94.5px */
+.coverlab-frame-916 { width: 94.5px; height: 168px; }
+.coverlab-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.coverlab-noimg { position: absolute; inset: 0; display: grid; place-items: center; color: #8b979c; font-size: 10px; letter-spacing: 1px; background: repeating-linear-gradient(45deg, #39454a 0 8px, #313c41 8px 16px); }
+
+/* 封面大字模拟：主文字 ≥150px/1280 画布 ≈ 19px/168px 框；白字 + 深色描边(text-shadow 环) */
+.coverlab-overlay-text {
+  position: absolute; inset: 8% 4%; display: flex; align-items: center; justify-content: center;
+  text-align: center; color: #fff; font-weight: 900; font-size: 19px; line-height: 1.2; letter-spacing: .5px;
+  word-break: break-all; pointer-events: none;
+  text-shadow:
+    0 2px 0 #101a1d, 0 -2px 0 #101a1d, 2px 0 0 #101a1d, -2px 0 0 #101a1d,
+    1.5px 1.5px 0 #101a1d, -1.5px 1.5px 0 #101a1d, 1.5px -1.5px 0 #101a1d, -1.5px -1.5px 0 #101a1d,
+    0 3px 8px rgba(0, 0, 0, .6);
+}
+/* 9:16 框内等比更小：60-80px/1080 宽画布 ≈ 6px,取可视下限 10px——照样看得出"缩小后还认不认得" */
+.coverlab-overlay-text-916 { font-size: 10px; letter-spacing: 0; text-shadow: 0 1px 0 #101a1d, 0 -1px 0 #101a1d, 1px 0 0 #101a1d, -1px 0 0 #101a1d, 0 2px 5px rgba(0, 0, 0, .6); }
+
+/* 死亡区遮罩：半透明红 + 上边线;比例按报告(顶200/底350/右150 ÷ 1080×1920)由组件内联样式给定 */
+.coverlab-dz { position: absolute; background: rgba(225, 49, 49, .34); pointer-events: none; }
+.coverlab-dz-top { top: 0; left: 0; right: 0; border-bottom: 1px solid rgba(255, 120, 120, .75); }
+.coverlab-dz-bottom { bottom: 0; left: 0; right: 0; border-top: 1px solid rgba(255, 120, 120, .75); }
+.coverlab-dz-right { right: 0; border-left: 1px solid rgba(255, 120, 120, .75); }
+/* 中央 3:4 作品墙安全区：青色虚线上下边 */
+.coverlab-safe34 { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(122, 240, 255, .9); border-bottom: 1px dashed rgba(122, 240, 255, .9); pointer-events: none; }
+
+/* ---------- 变体卡网格 ---------- */
+.coverlab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; align-items: stretch; }
+.coverlab-card { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; min-width: 0; }
+.coverlab-card-published { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(17, 168, 190, .13); }
+.coverlab-card-retired { opacity: .62; }
+.coverlab-card-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.coverlab-label { font-size: 13px; font-weight: 800; color: #2c383d; }
+.coverlab-status { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.coverlab-status-draft { background: #eef3f4; color: #4f5a5e; }
+.coverlab-status-candidate { background: #fdf3dd; color: #8a6b2e; }
+.coverlab-status-published { background: #dff4f7; color: #0d6c80; }
+.coverlab-status-retired { background: #f0f0f0; color: #8b979c; }
+.coverlab-hook { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px; background: #fdeee0; color: #b4531f; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.coverlab-checklist-chip { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: #f0f4f4; color: #576469; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.coverlab-title-line { margin: 0; font-size: 11.5px; color: #39454a; line-height: 1.55; word-break: break-all; }
+.coverlab-honesty { margin: 0; font-size: 11px; color: #4a565b; line-height: 1.55; word-break: break-all; }
+.coverlab-honesty-empty { color: #8a6b2e; }
+
+/* ---------- 体检小结（每卡） ---------- */
+.coverlab-lint { border: 1px dashed var(--line); border-radius: 6px; background: #fafcfc; font-size: 11px; }
+.coverlab-lint summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 6px 9px; cursor: pointer; color: #4f5a5e; font-weight: 650; list-style: none; }
+.coverlab-lint summary::-webkit-details-marker { display: none; }
+.coverlab-lint[open] summary { border-bottom: 1px dashed var(--line); }
+.coverlab-lint-chip { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.coverlab-lint-error { background: #fdecec; color: var(--danger); }
+.coverlab-lint-warn { background: #fdf3dd; color: #8a6b2e; }
+.coverlab-lint-info { background: #e8f3f7; color: #28616e; }
+.coverlab-lint-pass { background: #e8f6ef; color: #1d7a52; }
+.coverlab-finding-list { list-style: none; margin: 0; padding: 7px 9px; display: flex; flex-direction: column; gap: 6px; }
+.coverlab-finding { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 5px; border: 1px solid var(--line); background: #fff; }
+.coverlab-finding b { font-size: 11px; color: #39454a; }
+.coverlab-finding span { font-size: 10.5px; color: #4a565b; line-height: 1.6; word-break: break-word; }
+.coverlab-finding-error { background: #fff2f2; border-color: #efc7c7; }
+.coverlab-finding-warn { background: #fdf7e9; border-color: #ecdcb2; }
+.coverlab-finding-info { background: #f2f8fa; border-color: #cfe2e8; }
+
+.coverlab-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 2px; }
+.coverlab-actions .button { min-height: 28px; padding: 0 10px; font-size: 11.5px; }
+
+/* ---------- 编辑表单 ---------- */
+.coverlab-form { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid #c9e6ea; border-radius: 7px; background: #f7fcfd; }
+.coverlab-form-main { display: flex; gap: 16px; align-items: flex-start; }
+.coverlab-form-fields { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.coverlab-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.coverlab-form-span { grid-column: 1 / -1; }
+.coverlab-form label { display: flex; flex-direction: column; gap: 4px; color: #4f5a5e; font-size: 11px; font-weight: 650; min-width: 0; }
+.coverlab-form input[type='text'], .coverlab-form input:not([type]), .coverlab-form select {
+  width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink);
+  padding: 7px 9px; font-size: 12px; font-family: inherit; box-sizing: border-box;
+}
+.coverlab-form input:focus, .coverlab-form select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px rgba(17, 168, 190, .14); }
+.coverlab-checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin: 0; padding: 10px 12px 12px; border: 1px solid #c9e6ea; border-radius: 7px; background: #fff; }
+.coverlab-checklist legend { padding: 0 4px; font-size: 11px; font-weight: 750; color: #0d6c80; }
+.coverlab-checklist label { flex-direction: row; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 550; color: #39454a; cursor: pointer; }
+.coverlab-checklist input[type='checkbox'] { width: 14px; height: 14px; accent-color: var(--accent); flex: 0 0 auto; }
+.coverlab-form-preview { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; }
+.coverlab-form-preview > p { margin: 0; font-size: 11px; font-weight: 750; color: #0d6c80; }
+.coverlab-form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.coverlab-form-actions .button { min-height: 30px; padding: 0 12px; font-size: 12px; }
+
+/* ---------- 空态 / 加载 / 脚注 ---------- */
+.coverlab-loading { margin: 0; padding: 28px 12px; text-align: center; color: var(--muted); font-size: 12px; }
+.coverlab-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 32px 24px; text-align: center; }
+.coverlab-empty h3 { margin: 0; font-size: 14px; }
+.coverlab-empty p { margin: 0; max-width: 480px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.coverlab-footnote { margin: 0; padding: 8px 12px; border: 1px solid #ecdcb2; border-radius: 7px; background: #fdf7e9; color: #8a6b2e; font-size: 11px; line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .coverlab-topbar { flex-direction: column; }
+  .coverlab-form-main { flex-direction: column; }
+  .coverlab-form-grid { grid-template-columns: 1fr; }
+  .coverlab-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "codex-storyboard",
+  "version": "1.0.0",
+  "description": "Open and operate the local Codex Storyboard workbench through Skills and MCP.",
+  "author": {
+    "name": "Codex Storyboard"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Storyboard",
+    "shortDescription": "Create storyboards and process local video tasks.",
+    "longDescription": "Use @codex-storyboard to start the current local workbench, create and inspect projects, select styles, process queued assets, and return verified outputs to the correct shot.",
+    "developerName": "Codex Storyboard",
+    "category": "Productivity",
+    "capabilities": [
+      "Local storyboard workbench",
+      "Project and pipeline management",
+      "Style and SFX discovery",
+      "Storyboard task queue",
+      "Verified asset return"
+    ],
+    "defaultPrompt": [
+      "打开 Codex 分镜台并列出项目进度。",
+      "创建一个科普分镜项目并生成脚本。",
+      "领取一个素材任务，完成后回填。"
+    ],
+    "brandColor": "#0E7490"
+  },
+  "mcpServers": "./.mcp.json"
+}

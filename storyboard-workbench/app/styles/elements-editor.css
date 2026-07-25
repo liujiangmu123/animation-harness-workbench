@@ -1,0 +1,50 @@
+/* 镜头元素编排（ElementsDialog 与分镜表元素 chip）专用样式。
+   令牌复用 globals.css；由 ElementsDialog 直接 import，ShotRow 经静态导入链共享 chip 样式。 */
+
+/* ---------- 对话框骨架 ---------- */
+.elements-form { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 12px; }
+.elements-lead { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+.elements-form input, .elements-form select {
+  width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel); color: var(--ink); padding: 8px 9px; font-size: 12px;
+}
+.elements-form input:focus, .elements-form select:focus {
+  border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px rgba(17, 168, 190, .14);
+}
+
+/* ---------- 实时纪律检查（红警 / 警示 / 黄提示 / 信息 / 通过） ---------- */
+.element-lint-stack { display: flex; flex-direction: column; gap: 6px; }
+.element-lint { margin: 0; padding: 8px 11px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; line-height: 1.6; }
+.element-lint-error { background: rgba(196, 61, 61, .08); border-color: rgba(196, 61, 61, .38); color: var(--danger); }
+.element-lint-warn { background: rgba(196, 123, 31, .1); border-color: rgba(196, 123, 31, .45); color: var(--warning); }
+.element-lint-hint { background: #fdf9e3; border-color: #e6d98e; color: #85721c; }
+.element-lint-info { background: #eef5fb; border-color: #c9dff0; color: #2c5eb3; }
+.element-lint-pass { background: #e8f6ef; border-color: #cfeadd; color: #1d7a52; }
+
+/* ---------- 元素表格 ---------- */
+.elements-table-head, .elements-row {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) 96px minmax(0, 1.5fr) 138px 30px;
+  gap: 6px; align-items: center;
+}
+.elements-table-head { color: var(--muted); font-size: 10px; font-weight: 700; }
+.elements-empty-hint {
+  margin: 0; padding: 16px 12px; text-align: center; color: var(--muted); font-size: 12px;
+  border: 1px dashed var(--line); border-radius: 6px;
+}
+.elements-add-row { display: flex; justify-content: flex-start; }
+.elements-add-row .button { min-height: 28px; padding: 0 10px; font-size: 11px; }
+
+/* ---------- 分镜表：元素 chip（复用 .motion-chip 基础样式） ---------- */
+.elements-cell {
+  flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 6px;
+  border: 0; border-radius: 5px; background: transparent; cursor: pointer; text-align: left;
+  transition: background 130ms ease;
+}
+.elements-cell:hover { background: rgba(106, 85, 163, .09); box-shadow: inset 0 0 0 1px rgba(106, 85, 163, .32); }
+.element-chip i { background: rgba(106, 85, 163, .14); color: #6a55a3; }
+/* 主体数 ≠ 1：chip 直接亮红，未开对话框就能看见纪律违例 */
+.element-chip-alert { border-color: rgba(196, 61, 61, .55); color: var(--danger); }
+.element-chip-alert i { background: rgba(196, 61, 61, .14); color: var(--danger); }
+.element-chip-none { border-style: dashed; color: var(--muted); }
+.element-chip-none i { background: rgba(109, 119, 125, .14); color: var(--muted); }

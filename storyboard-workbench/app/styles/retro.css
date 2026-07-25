@@ -1,0 +1,166 @@
+/* 发布复盘中心：回填平台数据 + 科普基准诊断。令牌复用 globals.css。 */
+
+.retro-body { padding: 16px 22px 22px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: start; max-height: 76vh; overflow: auto; }
+
+/* ---------- 左栏：发布记录 ---------- */
+.retro-list-pane { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.retro-list-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.retro-list-head h3 { margin: 0; font-size: 13px; }
+.retro-list-head .button { min-height: 30px; padding: 0 11px; font-size: 12px; }
+.retro-entry-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.retro-entry { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; background: #fff; cursor: pointer; text-align: left; width: 100%; }
+.retro-entry:hover { border-color: #b9cdd1; }
+.retro-entry.selected { border-color: var(--accent); background: #f2fafb; box-shadow: 0 0 0 2px rgba(17, 168, 190, .12); }
+.retro-entry-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.retro-entry-title { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #39454a; }
+.retro-platform { padding: 2px 8px; border-radius: 999px; background: #eef3f4; color: #4f5a5e; font-size: 10px; font-weight: 750; }
+.retro-entry-date { color: var(--muted); font-size: 11px; font-weight: 550; }
+.retro-chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.retro-chip { padding: 2px 7px; border-radius: 4px; background: #f0f4f4; color: #576469; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.retro-entry-delete { flex: 0 0 auto; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #a3adb2; cursor: pointer; }
+.retro-entry-delete:hover { color: var(--danger); background: #fff0f0; border-color: #efc7c7; }
+.retro-loading { margin: 0; padding: 24px 12px; text-align: center; color: var(--muted); font-size: 12px; }
+
+/* ---------- 添加记录表单 ---------- */
+.retro-form { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid #c9e6ea; border-radius: 7px; background: #f7fcfd; }
+.retro-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.retro-form label { display: flex; flex-direction: column; gap: 4px; color: #4f5a5e; font-size: 11px; font-weight: 650; min-width: 0; }
+.retro-form input, .retro-form select, .retro-form textarea {
+  width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink);
+  padding: 7px 9px; font-size: 12px; font-family: inherit; box-sizing: border-box;
+}
+.retro-form input:focus, .retro-form select:focus, .retro-form textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px rgba(17, 168, 190, .14); }
+.retro-form textarea { resize: vertical; min-height: 48px; }
+.retro-form-section { margin: 2px 0 0; color: #0d6c80; font-size: 11px; font-weight: 750; }
+.retro-form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.retro-form-actions .button { min-height: 30px; padding: 0 12px; font-size: 12px; }
+.retro-form-span { grid-column: 1 / -1; }
+
+/* ---------- 右栏：诊断报告 ---------- */
+.retro-report-pane { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.retro-report-head { display: flex; flex-direction: column; gap: 3px; }
+.retro-report-head h3 { margin: 0; font-size: 13px; }
+.retro-report-head p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; word-break: break-all; }
+.retro-report-head a { color: var(--accent); }
+.retro-table-wrap { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.retro-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11px; }
+.retro-table th { padding: 7px 10px; text-align: left; color: #49545a; background: #f5f8f8; font-size: 10px; font-weight: 740; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.retro-table td { padding: 7px 10px; border-bottom: 1px solid #eef2f3; color: #39454a; line-height: 1.5; }
+.retro-table tbody tr:last-child td { border-bottom: 0; }
+.retro-table-value { font-weight: 700; white-space: nowrap; }
+.retro-table-range { color: var(--muted); white-space: nowrap; }
+.retro-verdict { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; white-space: nowrap; }
+.retro-dot { width: 8px; height: 8px; border-radius: 50%; background: #d9e2e3; }
+.retro-verdict-excellent { color: #1d7a52; }
+.retro-verdict-excellent .retro-dot { background: #2aa46f; }
+.retro-verdict-pass { color: #8a6b2e; }
+.retro-verdict-pass .retro-dot { background: var(--warning); }
+.retro-verdict-below { color: var(--danger); }
+.retro-verdict-below .retro-dot { background: var(--danger); }
+.retro-verdict-none { color: #a3adb2; font-weight: 550; }
+
+/* ---------- 诊断条目 ---------- */
+.retro-finding-group { display: flex; flex-direction: column; gap: 7px; }
+.retro-finding-group > h4 { margin: 2px 0 0; font-size: 11px; color: #4f5a5e; }
+.retro-finding { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.retro-finding-bad { background: #fff2f2; border-color: #efc7c7; }
+.retro-finding-warn { background: #fdf7e9; border-color: #ecdcb2; }
+.retro-finding-good { background: #e8f6ef; border-color: #cfeadd; }
+.retro-finding-badge { flex: 0 0 auto; margin-top: 1px; padding: 2px 8px; border-radius: 999px; color: #fff; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.retro-finding-bad .retro-finding-badge { background: var(--danger); }
+.retro-finding-warn .retro-finding-badge { background: var(--warning); }
+.retro-finding-good .retro-finding-badge { background: #2aa46f; }
+.retro-finding-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.retro-finding-title { margin: 0; font-size: 12px; font-weight: 750; color: #39454a; }
+.retro-finding-detail { margin: 0; color: #4a565b; font-size: 11px; line-height: 1.65; word-break: break-word; }
+.retro-finding-shots { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; padding: 7px 9px; background: rgba(255, 255, 255, .72); border: 1px dashed #cbd8da; border-radius: 6px; }
+.retro-finding-shots strong { font-size: 11px; color: #0d6c80; }
+.retro-shot-line { display: flex; align-items: baseline; gap: 7px; font-size: 11px; color: #576469; }
+.retro-shot-line b { flex: 0 0 auto; font: 700 10px ui-monospace, SFMono-Regular, Consolas, monospace; color: #899297; }
+.retro-shot-line span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.retro-report-placeholder { padding: 36px 16px; text-align: center; color: var(--muted); font-size: 12px; background: #f8fafa; border: 1px dashed var(--line); border-radius: 7px; }
+
+/* ---------- 留存曲线回填（表单折叠段） ---------- */
+.retro-curve-editor { border: 1px solid var(--line); border-radius: 7px; background: #fff; overflow: hidden; }
+.retro-curve-toggle { display: flex; align-items: center; gap: 7px; width: 100%; padding: 9px 11px; border: 0; background: transparent; cursor: pointer; color: #39454a; font-size: 12px; font-weight: 700; font-family: inherit; text-align: left; }
+.retro-curve-toggle:hover { background: #f5fafb; }
+.retro-curve-toggle small { margin-left: auto; color: var(--muted); font-size: 10px; font-weight: 550; }
+.retro-curve-chevron { flex: 0 0 auto; color: #7b878c; transition: transform .15s ease; }
+.retro-curve-editor.open .retro-curve-chevron { transform: rotate(180deg); }
+.retro-curve-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 0 11px 11px; border-top: 1px dashed #e2eaec; padding-top: 9px; }
+.retro-curve-hint { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.retro-curve-actions { display: flex; gap: 6px; }
+.retro-curve-actions .button, .retro-curve-body > .button { min-height: 26px; padding: 0 10px; font-size: 11px; }
+.retro-curve-rows { display: flex; flex-direction: column; gap: 5px; width: 100%; }
+.retro-curve-row { display: grid; grid-template-columns: 1fr 1fr 26px; gap: 6px; align-items: center; }
+.retro-curve-row.retro-moment-row { grid-template-columns: 64px 118px 1fr 26px; }
+.retro-curve-row-head { color: var(--muted); font-size: 10px; font-weight: 700; }
+.retro-curve-row input, .retro-curve-row select { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); padding: 5px 8px; font-size: 12px; font-family: inherit; box-sizing: border-box; }
+.retro-curve-row input:focus, .retro-curve-row select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px rgba(17, 168, 190, .14); }
+.retro-row-remove { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #a3adb2; cursor: pointer; }
+.retro-row-remove:hover { color: var(--danger); background: #fff0f0; border-color: #efc7c7; }
+
+/* ---------- 留存曲线图表（诊断区） ---------- */
+.retro-curve-block { display: flex; flex-direction: column; gap: 7px; }
+.retro-curve-block > h4 { margin: 2px 0 0; font-size: 11px; color: #4f5a5e; }
+.retro-curve-guide { padding: 18px 14px; text-align: center; color: var(--muted); font-size: 11px; line-height: 1.7; background: #f8fafa; border: 1px dashed var(--line); border-radius: 7px; }
+.retro-chart-wrap { border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px 8px; background: #fff; }
+.retro-chart { display: block; width: 100%; height: auto; }
+.retro-chart-grid { stroke: #eef2f3; stroke-width: 1; }
+.retro-chart-axis { font-size: 9px; fill: #8b969b; }
+.retro-chart-area { fill: rgba(17, 168, 190, .09); }
+.retro-chart-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.retro-chart-dot { fill: #fff; stroke: var(--accent); stroke-width: 1.5; }
+.retro-chart-dipline { stroke: var(--danger); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.retro-chart-dip { fill: var(--danger); }
+.retro-chart-peak { fill: #2aa46f; }
+.retro-track-seg { fill: #eef3f4; stroke: #fff; stroke-width: 1; }
+.retro-track-seg-alt { fill: #e3ebed; }
+.retro-track-seg-hot { fill: #f8d3d3; stroke: var(--danger); }
+.retro-track-label { font-size: 8px; font-weight: 700; fill: #7b878c; }
+.retro-chart-caption { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+
+/* ---------- 跨记录趋势（诊断区折叠段） ---------- */
+.retro-trend-block { border: 1px solid var(--line); border-radius: 7px; background: #fff; overflow: hidden; }
+.retro-trend-block.open .retro-curve-chevron { transform: rotate(180deg); }
+.retro-trend-body { display: flex; flex-direction: column; gap: 8px; padding: 9px 11px 11px; border-top: 1px dashed #e2eaec; }
+.retro-trend-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+.retro-trend-tab { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: #576469; font-size: 10px; font-weight: 700; font-family: inherit; cursor: pointer; }
+.retro-trend-tab:hover { border-color: #b9cdd1; }
+.retro-trend-tab.active { border-color: var(--accent); background: #e6f4f7; color: #0d6c80; }
+.retro-trend-band { fill: rgba(42, 164, 111, .10); }
+.retro-trend-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.retro-trend-baseline { stroke: var(--warning); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.retro-trend-baseline-label { font-size: 9px; font-weight: 700; fill: #8a6b2e; }
+
+/* 自基准列判定：up=好于自己、down=差于自己（方向已按指标换算）、flat=接近 */
+.retro-self-up { color: #1d7a52; }
+.retro-self-up .retro-dot { background: #2aa46f; }
+.retro-self-down { color: var(--danger); }
+.retro-self-down .retro-dot { background: var(--danger); }
+.retro-self-flat { color: #52616a; }
+.retro-self-flat .retro-dot { background: #8fa4ab; }
+
+/* ---------- 封面 × 标题绑定 ---------- */
+.retro-cover-hint { margin: 0; padding: 8px 10px; border: 1px dashed #cbd8da; border-radius: 6px; background: #f8fafa; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.retro-cover-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -2px 0 0; color: #576469; font-size: 11px; }
+.retro-cover-status { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 750; background: #eef3f4; color: #4f5a5e; }
+.retro-cover-status-published { background: #e8f6ef; color: #1d7a52; }
+.retro-cover-status-candidate { background: #fdf7e9; color: #8a6b2e; }
+.retro-cover-status-retired { background: #f2f2f2; color: #a3adb2; }
+.retro-chip-cover { background: #e6f4f7; color: #0d6c80; }
+.retro-cover-compare { display: flex; flex-direction: column; gap: 7px; }
+.retro-cover-compare > h4 { margin: 2px 0 0; font-size: 11px; color: #4f5a5e; }
+.retro-compare-note { color: #8a6b2e; font-size: 10px; font-weight: 650; white-space: nowrap; }
+.retro-compare-caption { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+
+/* ---------- 空状态 ---------- */
+.retro-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 32px 24px; text-align: center; }
+.retro-empty h3 { margin: 0; font-size: 14px; }
+.retro-empty > p { margin: 0; max-width: 460px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.retro-empty .retro-table-wrap { width: 100%; max-width: 520px; text-align: left; }
+
+@media (max-width: 860px) {
+  .retro-body { grid-template-columns: 1fr; }
+  .retro-form-grid { grid-template-columns: 1fr; }
+}

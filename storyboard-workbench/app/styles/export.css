@@ -1,0 +1,8 @@
+/* 导出对话框：交付文件列表（由 ExportDialog.tsx 直接 import） */
+.export-list { display: flex; flex-direction: column; gap: 8px; }
+.export-item { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fbfcfc; }
+.export-item-info { flex: 1; min-width: 0; }
+.export-item-info strong { display: block; font-size: 13px; color: var(--ink); }
+.export-item-info span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.export-item .button { flex-shrink: 0; }
+.export-item a.button { text-decoration: none; }

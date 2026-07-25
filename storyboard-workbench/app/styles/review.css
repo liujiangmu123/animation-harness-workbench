@@ -1,0 +1,76 @@
+/* 素材验收清单化改造样式(前缀 review-),由 AssetPreviewDialog 组件内 import */
+
+/* ---- 放大检查:150%/200% 缩放 + 溢出拖动(报告 2.10 放大分区法) ---- */
+.asset-stage.review-stage-wrap { position: relative; place-items: stretch; }
+.review-zoom-bar { position: absolute; top: 10px; left: 10px; z-index: 5; display: flex; gap: 4px; }
+.review-zoom-bar button {
+  min-height: 26px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 5px;
+  background: rgba(17, 23, 25, .72); color: #dfe7e9; font-size: 11px; font-weight: 650; cursor: pointer;
+}
+.review-zoom-bar button.review-zoom-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.review-stage-scroll { overflow: auto; display: grid; place-items: center; min-width: 0; min-height: 0; }
+.review-stage-scroll.review-zoomed { place-items: start; cursor: grab; }
+.review-stage-scroll.review-zoomed:active { cursor: grabbing; }
+.review-zoom-inner { transform-origin: top left; }
+.review-zoom-inner img { user-select: none; }
+
+/* ---- factCheck 徽章 ---- */
+.review-fact-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.review-fact-badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 650; }
+.review-fact-unverified { background: #eef1f2; color: #6d777d; }
+.review-fact-verified { background: #e2f5ec; color: #1d7a4f; }
+.review-fact-disputed { background: #fdf0e0; color: #b06a12; }
+.review-fact-sources { color: var(--muted); font-size: 11px; }
+
+/* ---- 验收清单折叠面板 ---- */
+.review-checklist { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 14px; background: #fbfdfd; }
+.review-checklist-summary {
+  width: 100%; border: 0; background: none; cursor: pointer; padding: 9px 12px;
+  display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ink); text-align: left;
+}
+.review-checklist-progress { margin-left: auto; color: var(--muted); font-size: 11px; font-weight: 500; }
+.review-checklist-body { padding: 0 12px 10px; }
+.review-layer { margin-bottom: 6px; }
+.review-layer-title {
+  width: 100%; border: 0; background: none; cursor: pointer; padding: 4px 0;
+  display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #45535a; text-align: left;
+}
+.review-layer-title .review-checklist-progress { margin-left: 6px; }
+.review-layer-note { margin-left: auto; color: var(--warning); font-weight: 650; }
+.review-check-item { display: flex; align-items: flex-start; gap: 7px; padding: 3px 0 3px 17px; font-size: 12px; cursor: pointer; }
+.review-check-item input { margin: 2px 0 0; width: auto; flex: none; }
+.review-p0-dot { width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: var(--danger); flex: none; }
+.review-p-dot-placeholder { width: 6px; flex: none; }
+.review-check-label { line-height: 1.45; }
+.review-check-priority { margin-left: 4px; color: var(--muted); font-size: 10px; }
+
+/* ---- 通过拦截:跳过清单小字链接 ---- */
+.review-skip-link {
+  background: none; border: 0; padding: 0; margin-top: 8px; cursor: pointer;
+  color: var(--muted); font-size: 11px; text-decoration: underline; text-underline-offset: 2px;
+}
+.review-skip-link:hover { color: var(--ink); }
+
+/* ---- 驳回面板:模板多选 + 自定义补充 + 预览 ---- */
+.review-reject-panel { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin-top: 12px; background: #fff; }
+.review-reject-panel h4 { margin: 0 0 8px; font-size: 12px; }
+.review-template-group { margin-bottom: 8px; }
+.review-template-group-title { font-size: 11px; font-weight: 700; color: #45535a; margin: 4px 0; }
+.review-template-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.review-template-list button {
+  min-height: 24px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; color: var(--ink); font-size: 11px; cursor: pointer;
+}
+.review-template-list button:hover { border-color: var(--accent); }
+.review-template-list button.review-template-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.review-custom-note {
+  width: 100%; min-height: 56px; margin-top: 6px; padding: 7px 9px;
+  border: 1px solid var(--line); border-radius: 5px; resize: vertical; font-size: 12px;
+}
+.review-note-preview {
+  margin-top: 8px; padding: 8px 9px; background: #f4f7f7; border-radius: 5px; font-size: 11px; color: #45535a;
+  white-space: pre-wrap; word-break: break-all; max-height: 130px; overflow: auto;
+}
+.review-note-preview-title { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-weight: 700; }
+.review-note-count-over { color: var(--danger); }
+.review-reject-actions { display: flex; gap: 7px; margin-top: 8px; }

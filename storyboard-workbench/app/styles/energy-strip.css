@@ -1,0 +1,28 @@
+/* 迷你能量曲线条（流水线面板内嵌）。令牌复用 globals.css；类名统一 energy-strip- 前缀。 */
+
+.energy-strip {
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 10px 12px 8px; background: #f7fafa;
+  border: 1px solid var(--line); border-radius: 7px;
+}
+
+.energy-strip-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.energy-strip-title { font-size: 12px; font-weight: 750; color: var(--ink); }
+.energy-strip-legend { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.energy-strip-hoverbar { min-height: 16px; font-size: 11px; font-weight: 650; color: #39454a; font-variant-numeric: tabular-nums; }
+.energy-strip-hoverbar[data-idle] { color: var(--muted); font-weight: 500; }
+
+.energy-strip-chart { width: 100%; height: auto; display: block; }
+
+.energy-strip-guide { stroke: #ccd9db; stroke-width: 1; stroke-dasharray: 4 4; }
+
+/* 柱体三档着色与 energy-curve.css 数据点同刻度：低 <55 青 / 中 55-69 橙 / 高 ≥70 红 */
+.energy-strip-bar { cursor: pointer; }
+.energy-strip-bar-low { fill: var(--accent); }
+.energy-strip-bar-mid { fill: #d98324; }
+.energy-strip-bar-high { fill: var(--danger); }
+/* 推断值（未显式标注）半透明区分 */
+.energy-strip-bar-inferred { opacity: .38; }
+
+.energy-strip-warn-dot { fill: var(--danger); stroke: #fff; stroke-width: 1; }

@@ -1,0 +1,281 @@
+/* 运动库增量样式：来源徽章 / narrationSync 徽章 / 详情知识分区 / 扩展说明卡
+   （样式令牌沿用 globals.css 的 CSS 变量；motion-card 基础样式仍在 globals.css） */
+
+/* ── 来源徽章：内置灰 / shotcraft 紫 / 物理绿 / 自定义青 ───────────── */
+.sourceBadge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.sourceBuiltin {
+  color: #5b6a70;
+  background: #eef2f3;
+}
+
+.sourceShotcraft {
+  color: #6a55a3;
+  background: #f2eff9;
+}
+
+.sourcePhysics {
+  color: #257a3d;
+  background: #e7f5ea;
+}
+
+.sourceCustom {
+  color: var(--accent-dark);
+  background: #e4f5f7;
+}
+
+/* ── narrationSync 小徽章：配音对位一眼可见 ───────────────────────── */
+.syncBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fdf0f4;
+  color: #a2456d;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ── 面板头部动作区（扩展入口 + 新建预设）──────────────────────── */
+.headActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+/* ── 工具栏（来源筛选 + 扩展入口）───────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 18px;
+}
+
+.toolbarLabel {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.howToButton {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 620;
+  cursor: pointer;
+  transition: border-color 130ms ease, color 130ms ease;
+}
+
+.howToButton:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+/* ── 详情知识分区 ─────────────────────────────────────────────── */
+.knowledge {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 观众感受：引言样式（左竖线 + 引号图标） */
+.feeling {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  background: #f2fafb;
+  color: #23555e;
+}
+
+.feeling svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.feeling strong {
+  display: block;
+  font-size: 10px;
+  font-weight: 750;
+  color: #0d7d95;
+}
+
+.feeling p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.knowledgeBlock h3 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 750;
+  color: #4f5a5e;
+}
+
+.knowledgeBlock p {
+  margin: 0;
+  color: #39454a;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* 已知坑：警示样式（琥珀底 + 列表） */
+.pitfalls {
+  padding: 9px 12px;
+  border: 1px solid #f0ddba;
+  border-radius: 6px;
+  background: #fdf8ec;
+}
+
+.pitfalls h3 {
+  color: #8a5a17;
+}
+
+.pitfalls h3 svg {
+  color: #c08a2d;
+}
+
+.pitfalls ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #6e4d17;
+  font-size: 12px;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* 声音搭配：带音符图标行 */
+.sound h3 {
+  color: #0d7d95;
+}
+
+.sound h3 svg {
+  color: #0d7d95;
+}
+
+/* 落定呼吸徽章 */
+.holdBadge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f0f4f4;
+  color: #5d6a70;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 「如何添加动效」说明卡 ───────────────────────────────────── */
+.guideBody {
+  padding: 20px 22px 24px;
+}
+
+.guideIntro {
+  margin: 0 0 14px;
+  color: #39454a;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.guideSteps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guideSteps li {
+  display: flex;
+  gap: 11px;
+}
+
+.guideStepIcon {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f7fafa;
+  color: var(--accent-dark);
+}
+
+.guideSteps strong {
+  font-size: 13px;
+}
+
+.guideSteps p {
+  margin: 4px 0 0;
+  color: #4f5a5e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.guideSteps code {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #f2f6f6;
+  font: 11px/1.5 ui-monospace, Consolas, monospace;
+}
+
+.guideCommand {
+  margin: 7px 0 0;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f9fbfb;
+  color: #365a63;
+  font: 12px/1.5 ui-monospace, Consolas, monospace;
+}
+
+.guideFootnote {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}

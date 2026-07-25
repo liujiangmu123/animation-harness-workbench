@@ -1,0 +1,268 @@
+/* 项目库（首页）专用样式。类名前缀 library- / pcard-，令牌复用 globals.css。 */
+
+/* ---------- 工具行：搜索 + 状态筛选 + 排序 ---------- */
+.library-toolbar {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.library-toolbar .search-box { margin-top: 0; }
+.library-toolbar-spacer { flex: 1; }
+.library-filter {
+  display: inline-flex;
+  padding: 3px;
+  background: #e7edee;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.library-filter button {
+  min-height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.library-filter button:hover { color: var(--ink); }
+.library-filter button[aria-pressed='true'] {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(29, 48, 53, 0.14);
+}
+.library-sort {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px 0 11px;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.library-sort select {
+  height: 34px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  padding-right: 6px;
+  cursor: pointer;
+}
+
+/* ---------- 空状态 ---------- */
+.library-empty {
+  margin-top: 28px;
+  padding: 56px 32px 48px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(29, 48, 53, 0.03);
+}
+.library-empty-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-dark);
+  background: #e4f5f8;
+  border: 1px solid #c3e7ec;
+  border-radius: 8px;
+}
+.library-empty h2 { margin: 0; font-size: 22px; }
+.library-empty > p { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+.library-empty-steps {
+  list-style: none;
+  max-width: 760px;
+  margin: 30px auto 32px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  text-align: left;
+}
+.library-empty-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fafcfc;
+  color: var(--accent-dark);
+}
+.library-empty-steps li div { display: flex; flex-direction: column; gap: 4px; }
+.library-empty-steps strong { color: var(--ink); font-size: 13px; }
+.library-empty-steps span { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.library-empty--search { padding: 44px 32px; }
+.library-empty-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ---------- 删除确认 ---------- */
+.library-confirm { padding: 22px; }
+.library-confirm-title { margin: 0; font-size: 14px; font-weight: 700; }
+.library-confirm-hint { margin: 10px 0 20px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+/* ---------- 管理模式（批量导出 / 批量删除） ---------- */
+.library-toolbar .button[aria-pressed='true'] {
+  color: var(--accent-dark);
+  border-color: var(--accent);
+  background: #e9f7f9;
+}
+.pcard--manage { position: relative; cursor: pointer; }
+/* 管理模式下卡片内操作降级为纯展示，点击整卡即切换选中 */
+.pcard--manage .project-actions { opacity: 0.4; pointer-events: none; }
+.pcard--selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(17, 168, 190, 0.24), 0 4px 12px rgba(29, 48, 53, 0.06);
+}
+.pcard-select {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(29, 48, 53, 0.28);
+  cursor: pointer;
+}
+/* 系列徽章与复选框同在左上角时让位 */
+.series-card-wrap:has(.pcard--manage) .series-badge { left: 38px; }
+.library-bulkbar {
+  position: sticky;
+  bottom: 14px;
+  z-index: 20;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(29, 48, 53, 0.16);
+}
+.library-bulkbar-count { font-size: 13px; }
+.library-bulkbar-spacer { flex: 1; }
+.library-bulk-list {
+  max-height: 160px;
+  overflow-y: auto;
+  margin: 12px 0 0;
+  padding: 10px 12px 10px 28px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fafcfc;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.library-bulk-ack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.library-bulk-ack input { width: 15px; height: 15px; margin: 0; accent-color: var(--danger); }
+
+/* ---------- 项目卡片 ---------- */
+.pcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pcard-meta {
+  margin: 8px 0 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pcard-dot { color: #c2ccce; }
+.pcard-rename-input {
+  width: 100%;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: #fbfeff;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+.pcard-status-row {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pcard-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 650;
+}
+.pcard-badge--draft { color: #5b666c; background: #f0f4f4; border-color: #e0e7e8; }
+.pcard-badge--scripting { color: #2b5fa8; background: #eaf2fb; border-color: #d4e4f6; }
+.pcard-badge--producing { color: #a2661a; background: #fdf3e2; border-color: #f3e2c4; }
+.pcard-badge--review { color: #6b4fb0; background: #f1edfb; border-color: #e2d9f5; }
+.pcard-badge--done { color: #1d7a52; background: #e8f6ef; border-color: #cfeadd; }
+.pcard-progress {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pcard-progress small {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pcard-progress-bar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: #e7eded;
+  overflow: hidden;
+}
+.pcard-progress-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #28a06d;
+  transition: width 200ms ease;
+}
+.pcard-actions-spacer { flex: 1; }
+
+@media (max-width: 900px) {
+  .library-empty-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .library-toolbar { align-items: stretch; }
+  .library-toolbar .search-box { width: 100%; }
+  .library-sort { flex: 1; }
+}

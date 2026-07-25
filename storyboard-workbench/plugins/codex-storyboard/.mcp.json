@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "codex_storyboard_mcp": {
+      "command": "node",
+      "args": [
+        "./scripts/launcher.mjs"
+      ],
+      "cwd": ".",
+      "startup_timeout_sec": 120,
+      "env": {
+        "STORYBOARD_BASE": "http://localhost:3107"
+      }
+    }
+  }
+}

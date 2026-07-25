@@ -1,0 +1,144 @@
+/* 方法论机制层对话框共享样式：开场体检 / 情绪弧线 / 发布测验 / 音效编织 / 访谈块 / 风格试吃。
+   结构对齐 a11y-lint.css 与 pacing.css，令牌复用 globals.css。 */
+
+/* —— 通用 lint findings（开场体检等）—— */
+.mth-body { padding: 16px 22px 18px; display: flex; flex-direction: column; gap: 12px; }
+.mth-hint { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+
+.mth-pass { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 34px 20px; text-align: center; color: #1d7a52; background: #e8f6ef; border: 1px solid #cfeadd; border-radius: 7px; }
+.mth-pass strong { font-size: 14px; font-weight: 720; }
+.mth-pass span { max-width: 520px; color: #3f6f58; font-size: 11px; line-height: 1.7; }
+
+.mth-group { display: flex; flex-direction: column; gap: 7px; }
+.mth-group-title { margin: 2px 0 0; font-size: 12px; font-weight: 750; color: #49545a; }
+.mth-finding-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mth-finding { display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.mth-finding-error { background: #fff2f2; border-color: #efc7c7; }
+.mth-finding-warn { background: #fdf7e9; border-color: #ecdcb2; }
+
+.mth-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.mth-badge svg { flex: 0 0 auto; }
+.mth-badge-error { color: var(--danger); }
+.mth-badge-warn { color: var(--warning); }
+
+.mth-finding-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.mth-finding-where { display: flex; align-items: baseline; gap: 8px; color: #39454a; font-size: 12px; }
+.mth-finding-where b { font-weight: 750; }
+.mth-finding-detail { margin: 0; color: #39454a; font-size: 12px; line-height: 1.6; word-break: break-word; }
+.mth-finding-fix { margin: 0; padding: 7px 9px; background: #f2f8f4; border: 1px solid #d4e8db; border-radius: 6px; color: #275f42; font-size: 11px; line-height: 1.65; }
+
+.mth-footnote { position: sticky; bottom: 0; z-index: 2; margin: 0; padding: 11px 22px; background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+
+/* —— 情绪弧线 —— */
+.emo-template-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.emo-template-row label { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: #39454a; }
+.emo-template-row select { padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; }
+.emo-template-meta { color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+.emo-chart { display: flex; align-items: flex-end; gap: 3px; padding: 12px 13px 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; min-height: 96px; }
+.emo-chart-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.emo-chart-track { position: relative; width: 100%; height: 72px; }
+.emo-chart-dot { position: absolute; left: 50%; width: 9px; height: 9px; border-radius: 50%; transform: translate(-50%, 50%); border: 1.5px solid rgba(0, 0, 0, .18); }
+.emo-chart-zero { position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed #d5dde0; }
+.emo-chart-idx { color: var(--muted); font-size: 9px; font-variant-numeric: tabular-nums; }
+
+.emo-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 7px; }
+.emo-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.emo-table th, .emo-table td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.emo-table th { position: sticky; top: 0; background: #f7fafa; color: #49545a; font-weight: 750; font-size: 10px; }
+.emo-table tr:last-child td { border-bottom: none; }
+.emo-table td.num { font-variant-numeric: tabular-nums; }
+.emo-pill { display: inline-flex; padding: 1px 7px; border-radius: 999px; border: 1px solid; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.emo-pill-calm { color: #2c5eb3; background: #eef5fb; border-color: #c9dff0; }
+.emo-pill-medium { color: #8a6d1a; background: #fdf7e9; border-color: #ecdcb2; }
+.emo-pill-high { color: var(--danger); background: #fff2f2; border-color: #efc7c7; }
+
+.emo-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* —— 发布测验 —— */
+.quiz-tabs { display: flex; gap: 6px; }
+.quiz-tabs button { padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: #49545a; font-size: 12px; font-weight: 700; cursor: pointer; }
+.quiz-tabs button.active { background: #12343b; border-color: #12343b; color: #fff; }
+
+.quiz-rule { margin: 0; padding: 9px 12px; background: #eef5fb; border: 1px solid #c9dff0; border-radius: 7px; color: #2c5372; font-size: 11px; line-height: 1.7; }
+.quiz-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; counter-reset: quiz; }
+.quiz-item { padding: 12px 14px; border: 1px solid var(--line); border-radius: 7px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.quiz-item-head { display: flex; align-items: baseline; gap: 8px; }
+.quiz-item-head::before { counter-increment: quiz; content: counter(quiz, decimal-leading-zero); color: var(--muted); font-size: 11px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.quiz-question { margin: 0; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.6; }
+.quiz-source { flex: 0 0 auto; margin-left: auto; display: inline-flex; padding: 1px 8px; border-radius: 999px; border: 1px solid #d5dde0; background: #f7fafa; color: #49545a; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.quiz-why { margin: 0; color: #56636a; font-size: 11px; line-height: 1.65; }
+.quiz-item details { border-top: 1px dashed var(--line); padding-top: 6px; }
+.quiz-item summary { cursor: pointer; color: #2c5eb3; font-size: 11px; font-weight: 700; }
+.quiz-hint-body { margin: 6px 0 0; color: #39454a; font-size: 11px; line-height: 1.7; }
+.quiz-fail { margin: 0; padding: 9px 12px; background: #fdf7e9; border: 1px solid #ecdcb2; border-radius: 7px; color: #6d5817; font-size: 11px; line-height: 1.7; }
+
+.quiz-pack-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.quiz-pack-pre { margin: 0; padding: 13px 15px; max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 7px; background: #fbfdfd; color: #2c383d; font-size: 11px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono, ui-monospace, monospace); }
+
+/* —— 音效编织 —— */
+.weave-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.weave-stat { padding: 10px 12px; background: #f7fafa; border: 1px solid var(--line); border-radius: 7px; display: flex; flex-direction: column; gap: 3px; }
+.weave-stat small { color: var(--muted); font-size: 10px; font-weight: 700; }
+.weave-stat strong { font-size: 17px; font-weight: 760; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.weave-shot { border: 1px solid var(--line); border-radius: 7px; background: #fff; overflow: hidden; }
+.weave-shot-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #f7fafa; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 750; color: #39454a; }
+.weave-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.weave-table td { padding: 6px 12px; border-bottom: 1px solid #eef2f3; color: #39454a; }
+.weave-table tr:last-child td { border-bottom: none; }
+.weave-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.weave-layer { display: inline-flex; padding: 1px 7px; border-radius: 999px; border: 1px solid; font-size: 10px; font-weight: 700; }
+.weave-layer-primary { color: var(--danger); background: #fff2f2; border-color: #efc7c7; }
+.weave-layer-subtle { color: #2c5eb3; background: #eef5fb; border-color: #c9dff0; }
+.weave-source-user { color: #1d7a52; background: #e8f6ef; border-color: #cfeadd; }
+.weave-empty { padding: 10px 12px; color: var(--muted); font-size: 11px; }
+
+/* —— 访谈块（ScriptGenerateDialog 内嵌）—— */
+.interview-block { display: flex; flex-direction: column; gap: 8px; padding: 11px 13px; border: 1px solid #d8e4ea; border-radius: 8px; background: #f6fafc; }
+.interview-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.interview-head strong { font-size: 12px; color: #2c5372; }
+.interview-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.interview-item { border: 1px solid var(--line); border-radius: 7px; background: #fff; padding: 9px 11px; display: flex; flex-direction: column; gap: 6px; }
+.interview-q-row { display: flex; align-items: baseline; gap: 7px; }
+.interview-impact { flex: 0 0 auto; display: inline-flex; padding: 1px 7px; border-radius: 999px; border: 1px solid; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.interview-impact-high { color: var(--danger); background: #fff2f2; border-color: #efc7c7; }
+.interview-impact-medium { color: #8a6d1a; background: #fdf7e9; border-color: #ecdcb2; }
+.interview-impact-low { color: #2c5eb3; background: #eef5fb; border-color: #c9dff0; }
+.interview-question { margin: 0; font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.55; }
+.interview-why { margin: 0; color: #56636a; font-size: 11px; line-height: 1.6; }
+.interview-options { display: flex; gap: 5px; flex-wrap: wrap; }
+.interview-options button { padding: 3px 9px; border: 1px solid #cfdce2; border-radius: 999px; background: #fff; color: #39454a; font-size: 11px; cursor: pointer; }
+.interview-options button.picked { background: #12343b; border-color: #12343b; color: #fff; }
+.interview-answer-row { display: flex; gap: 6px; }
+.interview-answer-row input { flex: 1; padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; }
+.interview-merged { color: #1d7a52; font-size: 11px; font-weight: 700; }
+
+/* —— 风格试吃板 / 推荐 —— */
+.tasting-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tasting-toolbar input { flex: 1 1 260px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; }
+.tasting-axes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--muted); font-size: 10px; }
+.tasting-axes span { padding: 1px 8px; border: 1px solid #d5dde0; border-radius: 999px; background: #f7fafa; color: #49545a; font-weight: 700; }
+.tasting-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.tasting-card { display: flex; flex-direction: column; gap: 7px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; text-align: left; }
+.tasting-card:hover { border-color: #9db8c2; box-shadow: 0 1px 6px rgba(18, 52, 59, .08); }
+.tasting-card img { width: 100%; border-radius: 6px; border: 1px solid rgba(0, 0, 0, .08); }
+.tasting-card-name { display: flex; align-items: baseline; gap: 7px; font-size: 13px; font-weight: 750; color: var(--ink); }
+.tasting-card-name small { color: var(--muted); font-size: 10px; font-weight: 650; }
+.tasting-axis-note { color: #2c5372; font-size: 11px; font-weight: 700; }
+.tasting-contrast { margin: 0; color: #56636a; font-size: 11px; line-height: 1.6; }
+.tasting-guide { display: flex; flex-direction: column; gap: 5px; padding: 10px 13px; border: 1px dashed #cfdce2; border-radius: 7px; background: #fbfdfd; }
+.tasting-guide strong { font-size: 11px; color: #2c5372; }
+.tasting-guide ol { margin: 0; padding-left: 18px; color: #39454a; font-size: 11px; line-height: 1.75; }
+.reco-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.reco-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 7px; background: #fff; cursor: pointer; text-align: left; width: 100%; }
+.reco-item:hover { border-color: #9db8c2; }
+.reco-score { flex: 0 0 auto; font-size: 15px; font-weight: 760; color: var(--ink); font-variant-numeric: tabular-nums; }
+.reco-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.reco-name { font-size: 12px; font-weight: 750; color: var(--ink); }
+.reco-reasons { margin: 0; color: #56636a; font-size: 11px; line-height: 1.55; }
+
+@media (max-width: 720px) {
+  .weave-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tasting-grid { grid-template-columns: 1fr; }
+}

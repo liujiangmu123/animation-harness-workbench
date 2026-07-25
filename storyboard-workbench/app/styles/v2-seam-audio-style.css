@@ -1,0 +1,206 @@
+/* V2（接缝编辑器 / 声音区块 / 接缝体检 / 音效提示单 / 风格库 V2）专用样式。令牌复用 globals.css。 */
+
+/* ---------- 运动对话框：预设分组选择 / 台词时长提示 / 提示词片段 ---------- */
+.speech-hint { margin: -6px 0 0; padding: 9px 11px; background: #fbf6ea; border: 1px solid #ecdcb2; border-radius: 6px; color: #8a6b2e; font-size: 11px; line-height: 1.65; }
+.preset-input-row { display: flex; gap: 8px; align-items: stretch; }
+.preset-input-row input { flex: 1; min-width: 0; }
+.preset-picker {
+  flex: 0 0 auto; max-width: 190px; border: 1px solid var(--line); border-radius: 6px; background: #f5f8f8;
+  color: #4f5a5e; padding: 0 8px; font-size: 12px; cursor: pointer;
+}
+.preset-picker:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px rgba(17, 168, 190, .14); }
+.preset-hint-fragment { display: flex; align-items: flex-start; gap: 8px; margin-top: 2px; }
+.preset-hint-fragment code {
+  flex: 1; min-width: 0; padding: 6px 8px; background: #fff; border: 1px dashed #c9e6ea; border-radius: 5px;
+  color: #23606f; font: 10px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; word-break: break-word; white-space: pre-wrap;
+}
+.fragment-copy {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border: 1px solid #c9e6ea;
+  border-radius: 5px; background: #fff; color: #0d7d95; font-size: 10px; font-weight: 650; cursor: pointer; white-space: nowrap;
+}
+.fragment-copy:hover { background: #eef8fa; }
+
+/* ---------- 运动对话框：接缝与声音区块 ---------- */
+.seam-section { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.seam-section > h3 { margin: 0; font-size: 13px; }
+.seam-section-lead { margin: -8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.seam-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.seam-grid label, .vector-cell { display: flex; flex-direction: column; gap: 5px; color: #4f5a5e; font-size: 11px; font-weight: 650; }
+.seam-section input, .seam-section select {
+  width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: #fbfcfc; color: var(--ink);
+  padding: 8px 9px; font-size: 12px;
+}
+.seam-section input:disabled, .seam-section select:disabled { opacity: .55; cursor: not-allowed; }
+.seam-section input:focus, .seam-section select:focus { background: #fff; border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px rgba(17, 168, 190, .14); }
+.seam-help { margin: 0; padding: 9px 11px; background: #f2fafb; border: 1px solid #c9e6ea; border-radius: 6px; color: #0d6c80; font-size: 11px; line-height: 1.65; }
+.vector-row { display: grid; grid-template-columns: minmax(150px, 190px) 100px 104px minmax(0, 1fr); gap: 8px; align-items: end; }
+.vector-row-label { display: flex; flex-direction: column; gap: 3px; padding-bottom: 9px; color: #4f5a5e; font-size: 12px; font-weight: 700; }
+.vector-row-label small { color: #97a2a7; font-size: 10px; font-weight: 500; }
+.seam-sub { display: flex; flex-direction: column; gap: 8px; }
+.seam-sub-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.seam-sub-title { display: flex; flex-direction: column; gap: 2px; color: #4f5a5e; font-size: 12px; font-weight: 700; }
+.seam-sub-title small { color: #97a2a7; font-size: 10px; font-weight: 500; }
+.seam-sub-head .button { min-height: 28px; padding: 0 10px; font-size: 11px; }
+.seam-empty-hint { margin: 0; color: #a3adb2; font-size: 11px; }
+.carry-row { display: grid; grid-template-columns: minmax(0, 1.35fr) 92px 20px 92px 96px 30px; gap: 6px; align-items: center; }
+.carry-arrow { text-align: center; color: var(--muted); font-size: 12px; }
+.sfx-head, .sfx-row { display: grid; grid-template-columns: minmax(0, 1.3fr) 128px 88px 78px minmax(0, 1fr) 30px; gap: 6px; align-items: center; }
+.sfx-head { color: #97a2a7; font-size: 10px; font-weight: 700; }
+
+/* ---------- 接缝体检 ---------- */
+.seam-lint-body { padding: 16px 22px 22px; display: flex; flex-direction: column; gap: 12px; }
+.seam-lint-toolbar { display: flex; align-items: center; gap: 10px; }
+.seam-lint-summary { flex: 1; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.lint-pass { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 34px 24px; color: #1d7a52; background: #e8f6ef; border: 1px solid #cfeadd; border-radius: 7px; text-align: center; }
+.lint-pass strong { font-size: 14px; }
+.lint-pass span { max-width: 46em; color: #3c7a5d; font-size: 12px; line-height: 1.7; }
+.lint-group { display: flex; flex-direction: column; gap: 8px; }
+.lint-group-title { margin: 4px 0 0; color: #49545a; font-size: 12px; font-weight: 750; }
+.lint-issue-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lint-issue { display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 7px; }
+.lint-issue-error { background: #fff2f2; border-color: #efc7c7; }
+.lint-issue-warning { background: #fdf7e9; border-color: #ecdcb2; }
+.lint-issue-info { background: #eef5fb; border-color: #c9dff0; }
+.lint-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; margin-top: 1px; padding: 2px 8px; border-radius: 999px; color: #fff; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.lint-badge-error { background: var(--danger); }
+.lint-badge-warning { background: var(--warning); }
+.lint-badge-info { background: #2c5eb3; }
+
+/* ---------- 接缝体检：蒙太奇意图统计条 ---------- */
+.seamstats { display: flex; flex-direction: column; gap: 9px; padding: 12px 14px; background: #f7f6fd; border: 1px solid #dcd6f0; border-radius: 7px; }
+.seamstats-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.seamstats-head strong { color: #5a4a99; font-size: 12px; font-weight: 750; }
+.seamstats-head span { color: #948bb8; font-size: 10px; line-height: 1.5; }
+.seamstats-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.seamstats-cell {
+  display: inline-flex; flex-direction: column; gap: 2px; min-width: 96px; padding: 6px 11px;
+  background: #fff; border: 1px solid #e0dbf1; border-radius: 6px;
+}
+.seamstats-cell i { color: #948bb8; font-size: 10px; font-style: normal; font-weight: 650; }
+.seamstats-cell b { color: #3d3564; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.seamstats-cell-warn { background: #fdf4e7; border-color: #ecd3a8; }
+.seamstats-cell-warn i { color: #b0803a; }
+.seamstats-cell-warn b { color: #8f5f10; }
+.seamstats-intents { display: flex; flex-wrap: wrap; gap: 5px; }
+.seamstats-intent-chip {
+  padding: 2px 9px; background: #ece8f8; border-radius: 999px; color: #5a4a99;
+  font-size: 10px; font-weight: 650; white-space: nowrap;
+}
+.seamstats-warning {
+  display: flex; align-items: flex-start; gap: 6px; margin: 0; padding: 8px 11px;
+  background: #fdf3e4; border: 1px solid #eccf9d; border-radius: 6px;
+  color: #91600d; font-size: 11px; line-height: 1.65;
+}
+.seamstats-warning svg { flex: 0 0 auto; margin-top: 2px; }
+
+/* ---------- 接缝体检：未声明意图缝的建议 chip ---------- */
+.seam-upgrade { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: #f6fbf7; border: 1px solid #cfe7d6; border-radius: 7px; }
+.seam-upgrade-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.seam-upgrade-head strong { color: #22713f; font-size: 12px; font-weight: 750; }
+.seam-upgrade-head span { color: #7fa38b; font-size: 10px; line-height: 1.5; }
+.seam-upgrade-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.seam-upgrade-chip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 5px 11px;
+  background: #fff; border: 1px solid #bcdcc6; border-radius: 999px;
+  color: #2c6a44; font-size: 11px; cursor: pointer; text-align: left;
+}
+.seam-upgrade-chip:hover { background: #eef8f1; border-color: #8fc4a1; }
+.seam-upgrade-chip span { color: #5b7a66; font-size: 10px; white-space: nowrap; }
+.seam-upgrade-chip b { font-weight: 700; white-space: nowrap; }
+.seam-upgrade-chip em { color: #1d7a52; font-size: 10px; font-style: normal; font-weight: 700; }
+.seam-upgrade-chip svg { flex: 0 0 auto; }
+
+/* ---------- 接缝体检：主体交接链概览条 ---------- */
+.seamchain { display: flex; flex-direction: column; gap: 9px; padding: 12px 14px; background: #f6fbfc; border: 1px solid #d3e8ec; border-radius: 7px; }
+.seamchain-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.seamchain-head strong { color: #23606f; font-size: 12px; font-weight: 750; }
+.seamchain-head span { color: #7d9297; font-size: 10px; line-height: 1.5; }
+.seamchain-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 2px; }
+.seamchain-node {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 5px 10px;
+  background: #fff; border: 1px solid #c9e6ea; border-radius: 999px; font-size: 11px;
+}
+.seamchain-node i { font: 700 10px ui-monospace, SFMono-Regular, Consolas, monospace; font-style: normal; color: #0d7d95; }
+.seamchain-node b { max-width: 11em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #2c4a52; font-weight: 650; }
+.seamchain-node b.seamchain-unnamed { color: #a3adb2; font-weight: 500; }
+.seamchain-link { display: inline-flex; align-items: center; margin: 0 3px; }
+.seamchain-link::before { content: ''; width: 14px; margin-right: -4px; }
+.seamchain-link-handoff { color: var(--accent); }
+.seamchain-link-handoff::before { border-top: 2px solid var(--accent); }
+.seamchain-link-break { color: var(--warning); }
+.seamchain-link-break::before { border-top: 2px dashed var(--warning); }
+.seamchain-empty { gap: 5px; background: #f8fafa; border-style: dashed; }
+.seamchain-empty strong { color: #49545a; font-size: 12px; }
+.seamchain-empty span { color: var(--muted); font-size: 11px; line-height: 1.7; }
+.lint-issue-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.lint-issue-where { color: #39454a; font-size: 12px; font-weight: 700; }
+.lint-issue-message { margin: 0; color: #39454a; font-size: 12px; line-height: 1.6; word-break: break-word; }
+.lint-suggestion { display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 2px; padding: 8px 10px; background: rgba(255, 255, 255, .72); border: 1px dashed #cbd6d9; border-radius: 6px; }
+.lint-suggestion p { flex: 1; margin: 0; color: #2c5745; font-size: 12px; line-height: 1.6; word-break: break-word; }
+.lint-copy { flex: 0 0 auto; min-height: 26px; padding: 0 10px; font-size: 11px; white-space: nowrap; }
+.lint-issue-rule { color: #93a0a6; font: 10px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+/* ---------- 音效提示单 ---------- */
+.cue-sheet-body { padding: 16px 22px 22px; display: flex; flex-direction: column; gap: 12px; }
+.cue-sheet-toolbar { display: flex; align-items: center; gap: 8px; }
+.cue-sheet-toolbar p { flex: 1; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.cue-sheet-toolbar a { text-decoration: none; white-space: nowrap; }
+.cue-sheet-toolbar a.button-disabled { opacity: .5; pointer-events: none; }
+.cue-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 40px 16px; text-align: center; color: var(--muted); font-size: 12px; background: #f8fafa; border: 1px dashed var(--line); border-radius: 7px; }
+.cue-empty strong { color: #49545a; font-size: 13px; }
+.cue-empty span { max-width: 42em; line-height: 1.7; }
+.cue-row-manual td { background: #fdf9f1; }
+.cue-table-wrap { overflow: auto; max-height: 58vh; border: 1px solid var(--line); border-radius: 7px; }
+.cue-table { width: 100%; min-width: 1020px; border-collapse: separate; border-spacing: 0; font-size: 11px; }
+.cue-table th { position: sticky; top: 0; z-index: 1; padding: 8px 9px; text-align: left; color: #49545a; background: #f5f8f8; font-size: 10px; font-weight: 740; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.cue-table td { padding: 7px 9px; border-bottom: 1px solid #eef2f3; color: #39454a; vertical-align: top; line-height: 1.55; }
+.cue-table tbody tr:last-child td { border-bottom: 0; }
+.cue-table tbody tr:hover td { background: #fcfdfd; }
+.cue-table code { font: 10px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; background: #f2f6f6; padding: 1px 5px; border-radius: 3px; word-break: break-all; }
+.cue-shot { font: 700 11px ui-monospace, Consolas, monospace; color: #899297; }
+.cue-energy { display: inline-block; min-width: 18px; padding: 1px 7px; border-radius: 999px; text-align: center; font-weight: 700; }
+.cue-energy-1 { background: #e5f6ec; color: #1e7d4c; }
+.cue-energy-2 { background: #e6effb; color: #2c5eb3; }
+.cue-energy-3 { background: #fdefe0; color: #b06a0c; }
+
+/* ---------- 项目运动规范对话框 ---------- */
+.motion-doc-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.motion-doc-toolbar p { flex: 1; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.style-motion-section { margin-bottom: 12px; border: 1px solid #d9cef0; border-radius: 7px; background: #f7f4fd; overflow: hidden; }
+.style-motion-head { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #e2daf3; color: #6a55a3; font-size: 11px; }
+.style-motion-head strong { font-size: 12px; }
+.style-motion-head span { flex: 1; min-width: 0; color: #9384c0; }
+.style-motion-section pre { margin: 0; padding: 10px 12px; max-height: 140px; overflow: auto; color: #4c4370; white-space: pre-wrap; word-break: break-word; font: 11px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+/* ---------- 分镜表：接缝 / 声音 chip ---------- */
+.motion-chip-seam i { background: #ece5f6; color: #6a55a3; }
+.motion-chip-sound i { background: #fdf0dc; color: #a06a14; }
+
+/* ---------- 风格库 V2 ---------- */
+.style-medium-claim { margin: 9px 0 0; padding: 2px 0 2px 10px; border-left: 3px solid var(--accent); color: #46545b; font-size: 12px; font-style: italic; line-height: 1.6; }
+.style-v2-rows { display: flex; flex-wrap: wrap; gap: 6px; }
+.spec-tag { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; background: #f0f4f4; border-radius: 4px; color: #576469; font-size: 11px; }
+.grain-meter i { width: 9px; height: 9px; border-radius: 50%; background: #d9e2e3; }
+.grain-meter i.on { background: var(--accent); }
+.grain-meter b { font-weight: 700; color: #47555b; }
+.spec-label { color: var(--muted); font-size: 10px; font-weight: 750; }
+.era-row, .banned-row, .negative-block { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.era-chip { background: #f6efdf; color: #8a6b2e; }
+.banned-chip { padding: 3px 8px; border-radius: 999px; background: #fdeeee; color: #a44444; font-size: 10px; font-weight: 600; }
+.negative-block code { padding: 9px 11px; background: #fbf4f4; border: 1px solid #eedada; border-radius: 6px; color: #7c3d3d; font: 11px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.suffix-block { border: 1px solid var(--line); border-radius: 7px; background: #fbfcfc; overflow: hidden; }
+.suffix-head { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 12px; border-bottom: 1px solid var(--line); background: #f6f9f9; }
+.suffix-head strong { flex: 1; min-width: 0; font-size: 12px; color: #4f5a5e; }
+.suffix-pre { margin: 0; padding: 12px; max-height: 66px; overflow: hidden; color: #253035; white-space: pre-wrap; word-break: break-word; font: 11px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.suffix-pre.expanded { max-height: 380px; overflow: auto; }
+
+@media (max-width: 720px) {
+  .seam-grid { grid-template-columns: 1fr 1fr; }
+  .vector-row { grid-template-columns: 1fr 1fr; }
+  .vector-row-label { grid-column: 1 / -1; padding-bottom: 0; }
+  .vector-cell-anchor { grid-column: 1 / -1; }
+  .carry-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 30px; }
+  .carry-arrow { display: none; }
+  .sfx-head { display: none; }
+  .sfx-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 30px; }
+}

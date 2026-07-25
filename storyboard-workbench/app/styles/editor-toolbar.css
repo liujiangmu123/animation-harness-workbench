@@ -1,0 +1,30 @@
+/* 编辑器工具栏:分组下拉菜单(ToolbarMenu)。全部前缀 toolbar-,由组件按需 import,不进 globals.css */
+
+/* 菜单收纳后工具栏不再依赖横向滚动;覆盖 globals.css 的 overflow-x:auto(下拉会被裁剪),窄屏换行兜底 */
+.editor-shell .editor-toolbar { overflow: visible; flex-wrap: wrap; }
+
+.toolbar-menu { position: relative; }
+.toolbar-menu-trigger { white-space: nowrap; }
+.toolbar-menu-trigger .toolbar-menu-chevron { transition: transform 150ms ease; color: #6d777d; }
+.toolbar-menu-trigger[aria-expanded='true'] { background: #f0f6f7; border-color: #b8c5c8; }
+.toolbar-menu-trigger[aria-expanded='true'] .toolbar-menu-chevron { transform: rotate(180deg); }
+
+.toolbar-menu-list {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 60;
+  min-width: 236px; padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+  background: #fff; border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 16px 44px rgba(12, 28, 33, 0.16);
+}
+
+.toolbar-menu-item {
+  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 34px; padding: 7px 10px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--ink);
+  font-size: 13px; font-weight: 550; text-align: left; text-decoration: none; cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.toolbar-menu-item:hover { background: #f0f6f7; }
+.toolbar-menu-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; background: #f0f6f7; }
+.toolbar-menu-item:disabled { opacity: 0.45; cursor: not-allowed; background: transparent; }
+.toolbar-menu-item-icon { display: inline-flex; flex: 0 0 auto; color: #52616a; }
+.toolbar-menu-item-label { flex: 1; white-space: nowrap; }

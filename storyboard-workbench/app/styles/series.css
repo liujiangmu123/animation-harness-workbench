@@ -1,0 +1,74 @@
+/* 系列化样式(前缀 series-):项目卡系列徽章、从项目创建系列表单、新建项目所属系列下拉。色彩令牌复用 globals.css。 */
+
+/* ---------- 标题行入口 ---------- */
+.series-title-actions { display: flex; align-items: center; gap: 12px; }
+.series-title-actions > span { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+/* ---------- 项目卡系列徽章(包一层,不动 ProjectCard 内部) ---------- */
+.series-card-wrap { position: relative; min-width: 0; display: flex; flex-direction: column; }
+.series-card-wrap > .project-card { flex: 1; }
+.series-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  max-width: calc(100% - 20px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(8, 127, 145, 0.92);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(12, 28, 33, 0.22);
+}
+.series-badge svg { flex: 0 0 auto; }
+
+/* ---------- 从项目创建系列对话框 ---------- */
+.series-create-note {
+  margin: 0;
+  padding: 9px 11px;
+  background: #f2fafb;
+  border: 1px solid #c9e6ea;
+  border-radius: 6px;
+  color: #0d6c80;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+/* ---------- 新建项目对话框:所属系列下拉 ---------- */
+.series-select-block { display: flex; flex-direction: column; gap: 6px; }
+.series-select-block label { display: flex; flex-direction: column; gap: 7px; color: #4f5a5e; font-size: 12px; font-weight: 650; }
+.series-select-block select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fbfcfc;
+  color: var(--ink);
+  padding: 10px 11px;
+}
+.series-select-hint { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+/* ---------- 新建项目对话框:插入片头/片尾模板开关 ---------- */
+.series-template-toggle { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.series-template-toggle label {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  color: #4f5a5e;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.series-template-toggle label.disabled { color: var(--muted); cursor: not-allowed; }
+.series-template-toggle input[type='checkbox'] { margin: 0; accent-color: #087f91; }
+.series-template-note { color: var(--muted); font-size: 11px; line-height: 1.6; }

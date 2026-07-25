@@ -1,0 +1,25 @@
+/* 科普内容引擎:脚本生成对话框样式(由 ScriptGenerateDialog.tsx 直接引入,无需全局接线) */
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mode-switch button { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fbfcfc; color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer; }
+.mode-switch button small { color: var(--muted); font-size: 10px; font-weight: 500; line-height: 1.5; }
+.mode-switch button.active { border-color: var(--accent); background: #eefafb; box-shadow: inset 0 0 0 1px var(--accent); }
+.science-hint { color: var(--muted); font-size: 11px; font-weight: 500; }
+
+/* 选题盲区扫描:扫描按钮/降级提示/四组卡片(误解、惊奇点、认知缺口、翻车点)/并入操作 */
+.blindspot-block { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px dashed var(--line); border-radius: 6px; background: #fbfcfc; }
+.blindspot-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.blindspot-result { display: flex; flex-direction: column; gap: 8px; }
+.blindspot-notice { margin: 0; padding: 6px 8px; border-radius: 4px; background: #fff7e6; color: #8a6d3b; font-size: 11px; line-height: 1.6; }
+.blindspot-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.blindspot-card { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 8px; }
+.blindspot-card h4 { margin: 0 0 6px; font-size: 12px; display: flex; align-items: baseline; gap: 6px; }
+.blindspot-card h4 small { color: var(--muted); font-size: 10px; font-weight: 500; }
+.blindspot-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.blindspot-card li label { display: flex; align-items: flex-start; gap: 6px; font-size: 11px; line-height: 1.6; cursor: pointer; }
+.blindspot-card li input { margin-top: 2px; flex: none; }
+.blindspot-card li.merged span { color: var(--muted); text-decoration: line-through; }
+.blindspot-card li em { color: var(--accent); font-size: 10px; font-style: normal; flex: none; }
+.blindspot-pitfalls { border-color: #f0c6a0; background: #fffaf5; }
+.blindspot-pitfalls li { font-size: 11px; line-height: 1.6; color: #8a5a2b; }
+.blindspot-empty { margin: 0; color: var(--muted); font-size: 11px; }
+.blindspot-merge { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

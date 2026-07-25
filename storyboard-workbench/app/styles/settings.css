@@ -1,0 +1,118 @@
+/* 设置对话框（服务配置 + 环境体检）专用样式，BEM 前缀 settings-。
+   由 components/settings/SettingsDialog.tsx 直接 import 接线，颜色沿用 globals.css 的变量。 */
+
+.settings-shell { display: flex; flex-direction: column; min-height: 420px; }
+
+/* —— 标签页 —— */
+.settings-tabs { display: flex; gap: 4px; padding: 10px 22px 0; border-bottom: 1px solid var(--line); background: #fafcfc; }
+.settings-tabs__tab {
+  border: 1px solid transparent; border-bottom: 0; cursor: pointer;
+  padding: 9px 16px 10px; border-radius: 7px 7px 0 0;
+  background: transparent; color: var(--muted); font-size: 13px; font-weight: 650;
+}
+.settings-tabs__tab:hover { color: var(--ink); }
+.settings-tabs__tab--active {
+  background: #fff; color: var(--ink); border-color: var(--line);
+  margin-bottom: -1px; padding-bottom: 11px;
+}
+
+/* —— 面板通用 —— */
+.settings-panel { padding: 20px 22px; }
+.settings-panel .provider-section select {
+  width: 100%; height: 36px; border: 1px solid var(--line); border-radius: 5px; padding: 0 9px; background: #fff;
+}
+.settings-panel .provider-section > label { margin-top: 12px; }
+.settings-hint { color: var(--muted); font-size: 11px; font-weight: 400; line-height: 1.5; }
+
+/* —— 常用预设 —— */
+.settings-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
+.settings-presets__label { color: var(--muted); font-size: 11px; }
+.settings-presets__button {
+  cursor: pointer; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; color: #4f5b60; font-size: 11px;
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+.settings-presets__button:hover { color: var(--accent-dark); border-color: var(--accent); background: #f2fbfc; }
+/* 预设行下的退役提醒小字：紧贴预设行，与表单区保持原有间距 */
+.settings-presets__hint { margin: -6px 0 12px; }
+
+/* —— 环境体检 —— */
+.settings-health { display: flex; flex-direction: column; gap: 14px; }
+.settings-health__intro { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.settings-health__intro p { margin: 0; color: #39454a; font-size: 12px; line-height: 1.7; }
+.settings-health__intro .button { flex: 0 0 auto; }
+.settings-health__spinner { animation: settings-spin 1s linear infinite; }
+@keyframes settings-spin { to { transform: rotate(360deg); } }
+.settings-health__running {
+  padding: 14px 16px; border: 1px dashed var(--line); border-radius: 7px;
+  color: var(--muted); font-size: 12px; background: #fafcfc;
+}
+.settings-health__empty {
+  padding: 46px 16px; border: 1px dashed var(--line); border-radius: 7px;
+  color: var(--muted); text-align: center; font-size: 12px;
+}
+.settings-health__summary {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 14px; border: 1px solid var(--line); border-radius: 7px; background: #f7fafa;
+}
+.settings-health__dot { color: #b6c2c5; }
+.settings-health__chip { font-size: 12px; font-weight: 700; }
+.settings-health__chip--ok { color: #1a7f52; }
+.settings-health__chip--warn { color: var(--warning); }
+.settings-health__chip--fail { color: var(--danger); }
+
+.settings-health__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.settings-check {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 7px; background: #fff;
+}
+.settings-check--warn { border-color: #ecd9b8; background: #fffcf4; }
+.settings-check--fail { border-color: #ecc9c9; background: #fff7f7; }
+.settings-check__icon { flex: 0 0 auto; margin-top: 1px; }
+.settings-check__icon--ok { color: #20a56b; }
+.settings-check__icon--warn { color: var(--warning); }
+.settings-check__icon--fail { color: var(--danger); }
+.settings-check__body { min-width: 0; flex: 1; }
+.settings-check__head { display: flex; align-items: center; gap: 8px; }
+.settings-check__name { font-size: 13px; }
+.settings-check__status { padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+.settings-check__status--ok { color: #1a7f52; background: #e8f6ef; }
+.settings-check__status--warn { color: #8a5a13; background: #fdf2dd; }
+.settings-check__status--fail { color: #a63333; background: #ffecec; }
+.settings-check__detail { margin: 6px 0 0; color: #4b565b; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
+.settings-check__fix { margin-top: 8px; }
+.settings-check__fix summary {
+  cursor: pointer; display: inline-block; color: var(--accent-dark); font-size: 11px; font-weight: 650;
+}
+.settings-check__fix summary:hover { text-decoration: underline; }
+.settings-check__fix p {
+  margin: 8px 0 0; padding: 10px 12px; border-radius: 6px;
+  color: #39454a; background: #f2f6f6; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere;
+}
+
+/* —— 数据体检（环境体检标签页内的并列区块）—— */
+.settings-doctor {
+  display: flex; flex-direction: column; gap: 14px;
+  margin-top: 8px; padding-top: 18px; border-top: 1px dashed var(--line);
+}
+.settings-doctor__stat { color: #39454a; font-size: 12px; }
+.settings-doctor__stat strong { font-weight: 700; }
+.settings-doctor__stat-bad { font-style: normal; color: var(--danger); font-weight: 650; }
+/* level 色点：与环境体检图标同色系（ok 绿 / warn 橙 / bad 红） */
+.settings-doctor__dot { flex: 0 0 auto; width: 9px; height: 9px; margin-top: 5px; border-radius: 50%; }
+.settings-doctor__dot--ok { background: #20a56b; }
+.settings-doctor__dot--warn { background: var(--warning); }
+.settings-doctor__dot--bad { background: var(--danger); }
+/* scope 徽章：项目名或「全局」，靠右收尾，超长省略 */
+.settings-doctor__scope {
+  margin-left: auto; flex: 0 1 auto; max-width: 42%;
+  padding: 2px 8px; border-radius: 999px; background: #eef4f4;
+  color: var(--muted); font-size: 10px; font-weight: 650;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .settings-health__intro { flex-direction: column; align-items: stretch; }
+  .settings-tabs { padding: 10px 14px 0; }
+  .settings-panel { padding: 16px 14px; }
+}

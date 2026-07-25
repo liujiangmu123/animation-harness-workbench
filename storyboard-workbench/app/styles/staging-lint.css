@@ -1,0 +1,58 @@
+/* 构图·提示词·数据镜头体检对话框专用样式。令牌复用 globals.css。 */
+
+.staging-body { padding: 16px 22px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+/* 统计条五格：结构化率 / 平均元素数 / 主体链完整度 / 提示词平均分 / 数据镜头达标率 */
+.staging-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.staging-stat { padding: 10px 12px; background: #f7fafa; border: 1px solid var(--line); border-radius: 7px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.staging-stat small { color: var(--muted); font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.staging-stat strong { font-size: 17px; font-weight: 760; color: var(--ink); font-variant-numeric: tabular-nums; }
+.staging-stat-low { background: #fdf4e7; border-color: #ecd8ae; }
+.staging-stat-low small, .staging-stat-low strong { color: var(--warning); }
+
+.staging-pass { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 34px 20px; text-align: center; color: #1d7a52; background: #e8f6ef; border: 1px solid #cfeadd; border-radius: 7px; }
+.staging-pass strong { font-size: 14px; font-weight: 720; }
+.staging-pass span { max-width: 520px; color: #3f6f58; font-size: 11px; line-height: 1.7; }
+
+.staging-group { display: flex; flex-direction: column; gap: 7px; }
+.staging-group-title { margin: 2px 0 0; font-size: 12px; font-weight: 750; color: #49545a; }
+.staging-finding-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.staging-finding { display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.staging-finding-error { background: #fff2f2; border-color: #efc7c7; }
+.staging-finding-warn { background: #fdf7e9; border-color: #ecdcb2; }
+.staging-finding-info { background: #eef5fb; border-color: #c9dff0; }
+
+.staging-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.staging-badge svg { flex: 0 0 auto; }
+.staging-badge-error { color: var(--danger); }
+.staging-badge-warn { color: var(--warning); }
+.staging-badge-info { color: #2c5eb3; }
+
+.staging-finding-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.staging-finding-where { display: flex; align-items: baseline; gap: 8px; color: #39454a; font-size: 12px; }
+.staging-finding-where b { font-weight: 750; }
+.staging-finding-detail { margin: 0; color: #39454a; font-size: 12px; line-height: 1.6; word-break: break-word; }
+.staging-fix { flex: 0 0 auto; min-height: 28px; padding: 0 10px; font-size: 11px; white-space: nowrap; }
+.staging-fix:hover { color: var(--accent-dark); border-color: var(--accent); }
+
+/* 提示词补全建议：短语 chips + 追加按钮 */
+.staging-suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 4px; }
+.staging-chip { display: inline-flex; align-items: center; padding: 2px 8px; background: #fff; border: 1px dashed #b9ccd8; border-radius: 999px; color: #39545f; font-size: 11px; line-height: 1.6; white-space: nowrap; }
+.staging-append { min-height: 24px; margin-left: 2px; }
+
+.staging-footnote { position: sticky; bottom: 0; z-index: 2; margin: 0; padding: 11px 22px; background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+
+@media (max-width: 1080px) {
+  .staging-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 920px) {
+  .staging-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .staging-stats { grid-template-columns: 1fr; }
+  .staging-finding { flex-wrap: wrap; }
+  .staging-fix { margin-left: 27px; }
+  .staging-suggestions .staging-append { margin-left: 0; }
+}

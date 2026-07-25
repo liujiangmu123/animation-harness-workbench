@@ -1,0 +1,188 @@
+/* 音效库：上传区 + 事件类型筛选 + 试听列表（样式令牌沿用 globals.css 的 CSS 变量） */
+
+.dropZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 30px 20px;
+  margin-bottom: 18px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  background: #fbfcfc;
+  color: var(--muted);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.dropZone:hover,
+.dropZoneActive {
+  border-color: var(--accent);
+  background: #f0fafb;
+  color: var(--ink);
+}
+
+.dropZone strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.dropZone small {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.toolbar select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.count strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.1fr) minmax(0, 1.6fr) 300px 34px;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.rowMain {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rowName {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.rowName span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowMeta {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tagChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tagChip {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: #6b757a;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.tagChip:hover {
+  border-color: #aebcc0;
+  color: var(--ink);
+}
+
+.tagChipActive {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.tagChip:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.audio {
+  width: 300px;
+  max-width: 100%;
+  height: 34px;
+}
+
+.uploadingNote {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid #cdeaee;
+  border-radius: 6px;
+  background: #eefafb;
+  color: #23666f;
+  font-size: 12px;
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: 1fr 34px;
+  }
+
+  .audio {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .tagChips {
+    grid-column: 1 / -1;
+  }
+}

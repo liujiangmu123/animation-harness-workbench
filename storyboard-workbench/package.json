@@ -1,0 +1,48 @@
+{
+  "name": "codex-storyboard-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n app,worker -c cyan,magenta \"pnpm dev:app\" \"pnpm worker:watch\"",
+    "dev:app": "next dev -p 3107",
+    "worker": "tsx worker/index.ts",
+    "worker:watch": "tsx watch worker/index.ts",
+    "codex:tasks": "tsx scripts/codex-tasks.ts",
+    "validate:library": "tsx scripts/validate-library.ts",
+    "mcp": "node scripts/mcp-server.mjs",
+    "build": "next build",
+    "start": "concurrently -k -n app,worker \"next start -p 3107\" \"pnpm worker\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "remotion": "remotion studio remotion/index.ts",
+    "remotion:render": "remotion render remotion/index.ts StoryboardScene"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.490",
+    "@remotion/player": "4.0.490",
+    "@remotion/transitions": "4.0.490",
+    "gsap": "^3.13.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.468.0",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.490",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@testing-library/jest-dom": "^6.6.0",
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "concurrently": "^9.1.0",
+    "jsdom": "^25.0.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  },
+  "packageManager": "pnpm@11.9.0"
+}

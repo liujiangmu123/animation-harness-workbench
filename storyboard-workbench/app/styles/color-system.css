@@ -1,0 +1,82 @@
+/* 色彩系统对话框专用样式。令牌复用 globals.css,分组/徽章样式对齐 pacing.css。 */
+
+.colorsys-body { padding: 16px 22px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+/* —— 标签页 —— */
+.colorsys-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.colorsys-tab {
+  appearance: none; border: none; background: transparent; cursor: pointer;
+  padding: 8px 12px 9px; font-size: 12px; font-weight: 700; color: var(--muted);
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.colorsys-tab:hover { color: var(--ink); }
+.colorsys-tab-active { color: var(--accent-dark); border-bottom-color: var(--accent); }
+
+.colorsys-section { display: flex; flex-direction: column; gap: 8px; }
+.colorsys-section-title { margin: 2px 0 0; font-size: 12px; font-weight: 750; color: #49545a; }
+.colorsys-hint { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+/* —— 风格色板条 —— */
+.colorsys-palette-row { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; padding: 10px 12px; background: #f7fafa; border: 1px solid var(--line); border-radius: 7px; }
+.colorsys-palette-name { align-self: center; color: var(--ink); font-size: 12px; font-weight: 750; margin-right: 2px; }
+.colorsys-swatch { display: flex; flex-direction: column; gap: 4px; min-width: 96px; }
+.colorsys-swatch-block { display: block; height: 30px; border-radius: 6px; border: 1px solid rgba(20, 24, 27, .12); }
+.colorsys-swatch-meta { display: flex; justify-content: space-between; gap: 6px; }
+.colorsys-swatch-meta small { color: var(--muted); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.colorsys-swatch-meta code { color: #4f5a5e; font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace; }
+
+/* —— 色彩弧线条 —— */
+.colorsys-arc { display: flex; width: 100%; height: 54px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: #fff; }
+.colorsys-arc-cell { position: relative; min-width: 16px; height: 100%; }
+.colorsys-arc-cell + .colorsys-arc-cell { border-left: 1px solid rgba(255, 255, 255, .6); }
+.colorsys-arc-cell-empty { background: repeating-linear-gradient(45deg, #f1f4f5 0 6px, #dde3e5 6px 12px); }
+.colorsys-arc-seq {
+  position: absolute; top: 3px; left: 3px; padding: 1px 4px; border-radius: 4px;
+  background: rgba(255, 255, 255, .82); color: #39454a;
+  font-size: 9px; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.4;
+}
+
+.colorsys-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 11px; }
+.colorsys-legend li { display: inline-flex; align-items: center; gap: 5px; }
+.colorsys-legend-chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(20, 24, 27, .12); }
+.colorsys-legend-chip-empty { background: repeating-linear-gradient(45deg, #f1f4f5 0 3px, #dde3e5 3px 6px); }
+.colorsys-legend-chip-bg { background: #eef2f2; }
+
+/* —— 统计条(对齐 pacing-stats) —— */
+.colorsys-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.colorsys-stat { padding: 10px 12px; background: #f7fafa; border: 1px solid var(--line); border-radius: 7px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.colorsys-stat small { color: var(--muted); font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.colorsys-stat strong { font-size: 17px; font-weight: 760; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* —— 全绿空状态(对齐 pacing-pass) —— */
+.colorsys-pass { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 34px 20px; text-align: center; color: #1d7a52; background: #e8f6ef; border: 1px solid #cfeadd; border-radius: 7px; }
+.colorsys-pass strong { font-size: 14px; font-weight: 720; }
+.colorsys-pass span { max-width: 520px; color: #3f6f58; font-size: 11px; line-height: 1.7; }
+
+/* —— findings 分组(徽章样式对齐 pacing.css) —— */
+.colorsys-group { display: flex; flex-direction: column; gap: 7px; }
+.colorsys-group-title { margin: 2px 0 0; font-size: 12px; font-weight: 750; color: #49545a; }
+.colorsys-finding-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.colorsys-finding { display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.colorsys-finding-error { background: #fff2f2; border-color: #efc7c7; }
+.colorsys-finding-warn { background: #fdf7e9; border-color: #ecdcb2; }
+.colorsys-finding-info { background: #eef5fb; border-color: #c9dff0; }
+
+.colorsys-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.colorsys-badge svg { flex: 0 0 auto; }
+.colorsys-badge-error { color: var(--danger); }
+.colorsys-badge-warn { color: var(--warning); }
+.colorsys-badge-info { color: #2c5eb3; }
+
+.colorsys-finding-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.colorsys-finding-where { display: flex; align-items: baseline; gap: 8px; color: #39454a; font-size: 12px; }
+.colorsys-finding-where b { font-weight: 750; }
+.colorsys-finding-detail { margin: 0; color: #39454a; font-size: 12px; line-height: 1.6; word-break: break-word; }
+
+.colorsys-footnote { position: sticky; bottom: 0; z-index: 2; margin: 0; padding: 11px 22px; background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+
+@media (max-width: 720px) {
+  .colorsys-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .colorsys-finding { flex-wrap: wrap; }
+  .colorsys-swatch { min-width: 84px; }
+}

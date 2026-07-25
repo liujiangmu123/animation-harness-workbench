@@ -1,0 +1,140 @@
+/* 动态样片预览（Animatic Player）专用样式。令牌复用 globals.css，类名前缀 animatic-。 */
+
+.animatic-panel { width: min(1040px, 100%); }
+.animatic-header-meta { margin-left: 10px; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+/* 配音覆盖率小标：信息条内的 N/M 徽标 */
+.animatic-coverage {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid var(--line); border-radius: 999px; background: #f2fafb;
+  color: var(--accent-dark); font-style: normal; font-size: 10px; font-weight: 700;
+}
+.animatic-body { display: flex; flex-direction: column; gap: 12px; padding: 16px 22px 20px; }
+
+/* ---------- 舞台：等比 letterbox ---------- */
+.animatic-stageport {
+  --animatic-stage-h: min(50vh, 520px);
+  height: var(--animatic-stage-h);
+  display: grid; place-items: center; overflow: hidden;
+  background: #0b1113; border-radius: 8px;
+}
+.animatic-stageport.is-portrait { --animatic-stage-h: min(60vh, 640px); }
+.animatic-stage {
+  position: relative; overflow: hidden; background: #101719;
+  aspect-ratio: var(--animatic-ar);
+  width: min(100%, calc(var(--animatic-stage-h) * var(--animatic-ar)));
+}
+.animatic-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center; }
+
+/* 无素材占位卡：深浅底色按镜头奇偶交替 */
+.animatic-placeholder {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 24px; text-align: center;
+}
+.animatic-placeholder.is-dark { background: #101719; color: #e8eef0; }
+.animatic-placeholder.is-light { background: #e8eef0; color: #14181b; }
+.animatic-placeholder strong { font: 700 clamp(40px, 10vh, 76px)/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 2px; }
+.animatic-placeholder em {
+  font-style: normal; font-size: 11px; font-weight: 750; letter-spacing: 1.5px;
+  padding: 3px 10px; border: 1px solid currentColor; border-radius: 999px; opacity: .78;
+}
+.animatic-placeholder p { margin: 4px 0 0; max-width: 76%; font-size: 12px; line-height: 1.6; opacity: .66; }
+.animatic-placeholder-flag {
+  position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 4px;
+  border: 1px solid currentColor; font-size: 10px; font-weight: 700; opacity: .8;
+}
+
+/* 字幕层：烧录字幕样式，底部安全区上方 */
+.animatic-subtitle { position: absolute; left: 0; right: 0; bottom: 7%; display: flex; justify-content: center; padding: 0 5%; pointer-events: none; }
+.animatic-subtitle span {
+  max-width: 92%; padding: 6px 14px; border-radius: 6px;
+  background: rgba(10, 14, 16, .62); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  font-size: clamp(12px, 2.3vh, 16px); line-height: 1.55; text-align: center;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* 词级字幕：当前词卡拉OK式高亮，未开口的词保持普通白字 */
+.animatic-subtitle-word { font-style: normal; transition: color 80ms linear; }
+.animatic-subtitle-word.is-active { color: #46dcef; font-weight: 700; text-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 0 10px rgba(17, 168, 190, .45); }
+
+/* 安全区遮罩：纯 CSS overlay */
+.animatic-safe { position: absolute; inset: 0; pointer-events: none; font-size: 10px; }
+.animatic-safe-zone {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  background: rgba(17, 168, 190, .1); border: 1px dashed rgba(255, 255, 255, .55);
+}
+.animatic-safe-zone span, .animatic-safe-action span {
+  padding: 2px 7px; border-radius: 4px; background: rgba(10, 14, 16, .58); color: rgba(255, 255, 255, .9); white-space: nowrap;
+}
+.animatic-safe-top { top: 0; left: 0; right: 0; height: 10%; }
+.animatic-safe-bottom { bottom: 0; left: 0; right: 0; height: 18%; }
+.animatic-safe-right { top: 10%; bottom: 18%; right: 0; width: 15%; }
+.animatic-safe-action { position: absolute; inset: 5%; border: 1px dashed rgba(255, 255, 255, .6); }
+.animatic-safe-action span { position: absolute; top: 6px; left: 6px; }
+
+/* ---------- 分段进度条：段宽 ∝ 时长 ---------- */
+.animatic-progress { display: flex; align-items: stretch; gap: 2px; height: 18px; padding: 5px 0; }
+.animatic-progress-seg {
+  position: relative; flex-basis: 0; min-width: 3px; border: 0; padding: 0; cursor: pointer;
+  border-radius: 3px; background: #dbe4e6; overflow: hidden; transition: background 130ms ease;
+}
+.animatic-progress-seg:hover { background: #ccd8da; }
+.animatic-progress-seg i { position: absolute; top: 0; bottom: 0; left: 0; display: block; background: #93b9c0; }
+.animatic-progress-seg.is-current { transform: scaleY(1.5); outline: 1px solid var(--accent); }
+.animatic-progress-seg.is-current i { background: var(--accent); }
+
+/* ---------- 播放控制行 ---------- */
+.animatic-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.animatic-transport { display: flex; align-items: center; gap: 6px; }
+.animatic-timecode {
+  margin-left: 8px; color: #39454a; white-space: nowrap;
+  font: 600 12px ui-monospace, SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums;
+}
+.animatic-options { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.animatic-rate { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; font-weight: 650; }
+.animatic-rate select { height: 30px; border: 1px solid var(--line); border-radius: 5px; background: #fff; padding: 0 6px; font-size: 12px; }
+.animatic-toggle {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff; color: #55646b;
+  font-size: 11px; font-weight: 650; cursor: pointer;
+  transition: border-color 130ms ease, color 130ms ease, background 130ms ease;
+}
+.animatic-toggle:hover { border-color: #aebcc0; color: var(--ink); }
+.animatic-toggle.is-on { border-color: var(--accent); color: var(--accent-dark); background: #eef9fb; }
+.animatic-toggle:disabled { opacity: .45; cursor: not-allowed; }
+
+/* 配音音量滑杆 */
+.animatic-volume {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 8px;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff; color: #55646b;
+  font-size: 11px; font-weight: 650;
+}
+.animatic-volume input[type='range'] { width: 74px; accent-color: var(--accent); cursor: pointer; }
+.animatic-volume-value { min-width: 34px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- 镜头轨道栏 ---------- */
+.animatic-track { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; }
+.animatic-track-item {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff; color: #4f5b60; font-size: 11px; cursor: pointer;
+  transition: border-color 130ms ease, color 130ms ease, background 130ms ease;
+}
+.animatic-track-item strong { font: 700 11px ui-monospace, SFMono-Regular, Consolas, monospace; }
+.animatic-track-item span { color: var(--muted); }
+.animatic-track-note { color: var(--accent-dark); flex: 0 0 auto; }
+.animatic-track-item:hover { border-color: #aebcc0; color: var(--ink); }
+.animatic-track-item.is-current {
+  border-color: var(--accent); color: var(--accent-dark); background: #eef9fb;
+  box-shadow: inset 0 -2px var(--accent); font-weight: 700;
+}
+
+/* ---------- 空状态 ---------- */
+.animatic-empty { padding: 70px 20px; text-align: center; color: var(--muted); background: #f8fafa; border: 1px dashed var(--line); border-radius: 7px; }
+.animatic-empty p { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #39454a; }
+.animatic-empty span { font-size: 12px; }
+
+@media (max-width: 700px) {
+  .animatic-body { padding: 12px 12px 16px; }
+  .animatic-header-meta { display: none; }
+  .animatic-options { margin-left: 0; }
+}

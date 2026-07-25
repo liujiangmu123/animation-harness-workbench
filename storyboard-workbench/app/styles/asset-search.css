@@ -1,0 +1,137 @@
+/* 素材全局检索页专用样式。类名前缀 asearch-，视觉令牌复用 globals.css。 */
+
+.asearch-shell { min-height: 100vh; }
+.asearch-content { max-width: 1180px; margin: 0 auto; padding: 44px 24px 110px; }
+
+/* ---------- 标题行 ---------- */
+.asearch-title-row { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.asearch-title-row h1 { margin: 0; font-size: 34px; line-height: 1.15; font-weight: 780; }
+.asearch-title-row p { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+.asearch-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+/* ---------- 工具行：搜索 + 四个筛选下拉 ---------- */
+.asearch-toolbar { margin-top: 24px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.asearch-toolbar .search-box { margin-top: 0; width: 300px; }
+.asearch-toolbar-spacer { flex: 1; }
+.asearch-select {
+  height: 38px; display: inline-flex; align-items: center; padding: 0 5px 0 3px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+}
+.asearch-select select {
+  height: 34px; max-width: 168px; border: 0; outline: 0; background: transparent;
+  color: var(--ink); font-size: 12px; font-weight: 650; cursor: pointer;
+}
+
+/* ---------- 批量选择操作条 ---------- */
+.asearch-selectbar {
+  margin-top: 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  min-height: 46px; padding: 6px 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+}
+.asearch-selectall {
+  display: inline-flex; align-items: center; gap: 7px;
+  color: #4f5b60; font-size: 12px; font-weight: 650; cursor: pointer; user-select: none;
+}
+.asearch-selectall input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent-dark); cursor: pointer; }
+.asearch-selectbar-count { color: var(--ink); font-size: 12px; font-weight: 700; }
+.asearch-selectbar-hint { color: var(--muted); font-size: 12px; }
+.asearch-selectbar-spacer { flex: 1; }
+
+/* ---------- 结果网格与卡片 ---------- */
+.asearch-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 14px; }
+.asearch-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(29, 48, 53, 0.03);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+.asearch-card:hover { border-color: #b8c5c8; box-shadow: var(--shadow); transform: translateY(-1px); }
+.asearch-card--selected,
+.asearch-card--selected:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 4px 12px rgba(29, 48, 53, 0.06); }
+.asearch-card-overlay { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.asearch-card-overlay:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* 复选框：默认隐藏，hover / 键盘聚焦 / 已选中时浮现（触屏无 hover 时靠 focus-within 与常显的选中态） */
+.asearch-check {
+  position: absolute; top: 8px; left: 8px; z-index: 2; width: 22px; height: 22px;
+  display: grid; place-items: center; cursor: pointer; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.94); border: 1px solid #b8c5c8; color: transparent;
+  box-shadow: 0 1px 4px rgba(29, 48, 53, 0.14);
+  opacity: 0; transition: opacity 130ms ease, background 130ms ease, border-color 130ms ease;
+}
+.asearch-card:hover .asearch-check,
+.asearch-card:focus-within .asearch-check,
+.asearch-check--on { opacity: 1; }
+.asearch-check--on { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.asearch-check input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.asearch-check:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.asearch-thumb { aspect-ratio: 16 / 10; background: #f4f7f7; border-bottom: 1px solid var(--line); }
+.asearch-thumb img, .asearch-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.asearch-card-body { padding: 11px 12px 0; }
+.asearch-prompt {
+  margin: 0; min-height: 36px; color: #39454a; font-size: 12px; line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.asearch-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+.asearch-generator-badge {
+  padding: 2px 8px; border-radius: 999px; background: #eef3f4; border: 1px solid var(--line);
+  color: #5d6a70; font-size: 10px; font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.asearch-review-badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px;
+  border-radius: 999px; border: 1px solid transparent; font-size: 10px; font-weight: 700;
+}
+.asearch-review-badge i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.asearch-review--unreviewed { color: #5b666c; background: #f0f4f4; border-color: #e0e7e8; }
+.asearch-review--approved { color: #1d7a52; background: #e8f6ef; border-color: #cfeadd; }
+.asearch-review--rejected { color: #a63333; background: #fdeeee; border-color: #f3d6d6; }
+.asearch-card-meta {
+  display: flex; align-items: center; gap: 5px; margin: 9px 0 0;
+  color: var(--muted); font-size: 11px; white-space: nowrap;
+}
+.asearch-meta-project { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.asearch-meta-dot { color: #c2ccce; }
+.asearch-card-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 10px; padding: 8px 12px; border-top: 1px solid #eef2f2;
+}
+.asearch-card-footer time { color: #929b9f; font-size: 10px; }
+.asearch-copy-button {
+  position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 5px;
+  min-height: 26px; padding: 0 9px; border: 1px solid var(--line); border-radius: 5px;
+  color: #4f5b60; background: #fff; cursor: pointer; font-size: 11px; font-weight: 620;
+  transition: border-color 130ms ease, color 130ms ease;
+}
+.asearch-copy-button:hover { color: var(--accent-dark); border-color: var(--accent); }
+.asearch-copy-button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- 分页与状态区 ---------- */
+.asearch-pagination {
+  margin-top: 26px; display: flex; align-items: center; justify-content: center; gap: 14px;
+  color: var(--muted); font-size: 12px;
+}
+.asearch-loading { margin-top: 40px; padding: 46px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+.asearch-empty {
+  margin-top: 28px; padding: 56px 32px 48px; text-align: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(29, 48, 53, 0.03);
+}
+.asearch-empty-icon {
+  width: 52px; height: 52px; margin: 0 auto 18px; display: grid; place-items: center;
+  color: var(--accent-dark); background: #e4f5f8; border: 1px solid #c3e7ec; border-radius: 8px;
+}
+.asearch-empty h2 { margin: 0; font-size: 20px; }
+.asearch-empty p { margin: 10px 0 18px; color: var(--muted); font-size: 13px; }
+.asearch-empty .button { text-decoration: none; }
+
+@media (max-width: 620px) {
+  .asearch-content { padding: 26px 14px 80px; }
+  .asearch-title-row { flex-direction: column; align-items: stretch; gap: 12px; }
+  .asearch-title-row h1 { font-size: 26px; }
+  .asearch-toolbar { align-items: stretch; }
+  .asearch-toolbar .search-box { width: 100%; }
+  .asearch-select { flex: 1; }
+  .asearch-select select { width: 100%; max-width: none; }
+  .asearch-grid { grid-template-columns: 1fr; }
+}

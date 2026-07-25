@@ -1,0 +1,323 @@
+import type { z } from 'zod'
+import type { MotionPresetSchema } from '@/lib/contracts'
+import type { SfxRule } from '@/lib/library/sfx-map'
+
+// ── 转场语法运动预设包（transition grammar：本文件不自行注册，主线合并进 motion-seeds 与 sfx-map）──
+// 哲学：转场是标点符号不是特效——每个预设先回答"这条缝在句法里是什么标点、藏切的证据是什么"。
+// 数值出处（2026-07-20 调研）：
+// - 电影转场分类学（Wikipedia "Film transition" / FilmDaft / StudioBinder）：cut 为默认；wipe=一景沿
+//   方向或形状扫换另一景（iris/clock/invisible wipe 皆 wipe 族）；whip pan 把切藏进运动模糊；
+//   morph cut 融接相似画面；invisible cut 三藏法——前景物横穿、甩镜模糊、进出极暗/极亮环境
+//   （本库 trn-occlusion-wipe 已做遮挡藏切、trn-whip-pan 已做甩动藏切，本包补明度藏切与纵轴甩）。
+// - 专业剪辑纪律（insideeditors）：whip 类必须跨缝匹配运动矢量 + 方向模糊，两侧不匹配即业余；
+//   mask transition=追踪前景物做遮罩、下一景垫底；音频桥（whoosh/swell）托住视觉缝。
+// - shape morph 工程（designkkashi AE path morph masterclass / DEmotion Apple morph）：复杂或无关形状
+//   直接插值必然崩坏——收敛为"视觉简单中介"（圆/横杆）再展开是标准解（trn-morph-simple 的直接依据）；
+//   液态质感=Gaussian Blur 30-50 + Levels 压 Alpha 重出锐利液缘（trn-liquid-swipe）；变形动路径属性
+//   而非 Scale、锚点数对齐防蝴蝶结。
+// - 本库 trn 系惯例（转场科学调研）：30fps 1 帧≈33ms；甩镜 8-16 帧、切点两侧模糊量级/亮度一致；
+//   硬切契约=峰速切或静止切；高能运镜（甩/滚/撞击变焦）合并计配额。
+// 差异化声明（查重结论，与现库逐一对照）：trn-morph-simple 专接"复杂/无关形状"的缝（trn-shape-morph
+// 要求语义相关直接插值，禁区正是无关硬变——本预设以简单中介补上这块）；trn-iris-grow 是锚定两镜主体
+// 位置的双段开合标点（trn-wipe-mask 圆形变体是单向一次扫过）；trn-whip-tilt 是甩镜纵轴/对角变体
+// （水平版 trn-whip-pan / cam-whip-pan 已存在，按任务要求做垂直变体并共享配额）；trn-splitslide-panel
+// 把旧景裂成条带分别退场（trn-push 是两景刚体单矢量同动）；trn-liquid-swipe 前缘是持续形变的活液面
+// （trn-wipe-mask 波浪版是静态波形遮罩）；trn-invis-luma 用画内合法明度源吞没画面藏切（trn-dip-black
+// 是显式压黑标点、trn-occlusion-wipe 是实体遮挡）；trn-flip-card 是同位正反对偶（trn-push 是空间相邻）；
+// trn-blink-cut 是主观眨眼逗号（trn-dip-black 是章节句号）；trn-cover-card 新景覆盖旧景不动（trn-push
+// 两景同动）；cam-roll-whip 是甩镜家族的旋转轴成员（平移轴已有水平/垂直）。原候选 trn-objwipe-fg 与
+// trn-invisible-fgcross 因与 trn-occlusion-wipe 主题重复放弃、trn-zoomthru-portal 因与 trn-zoom-through
+// 重复放弃、cam-crash-zoom 因撞名撞题放弃、cam-drift-establish 因与 cam-push-focus 重叠放弃。
+// 渲染管线按 id 映射，勿改动已有 id。
+
+export const TRANSITION_MOTION_PRESETS: Array<z.input<typeof MotionPresetSchema>> = [
+  {
+    id: 'trn-morph-simple',
+    name: '简形中介变形',
+    nameEn: 'Simple-Shape Morph Bridge',
+    category: 'transition',
+    intent: '复杂或无关形状之间的变形桥：前镜主形状先收敛为圆/方/横杆等简单中介形（复杂度归零），中介形跨过换景窗，再展开为后镜新形状——中间态永远可读。这正是 trn-shape-morph 的禁区（"无关形状硬变，观众读不懂中间态"）的官方解法：轮廓复杂或语义跨度大时，让简单形状当"翻译官"。科普场景：发动机→（圆）→细胞、章节图标更替、任意两个复杂主体的概念接力。',
+    energy: 'medium',
+    durationMs: { min: 600, max: 1400, recommended: 900 },
+    easing: 'power2.in（收敛段）→ power2.out（展开段，中介态窗内换景）',
+    params: '收敛段 250-400ms：前形状沿自身质心收敛为简单中介形（圆/圆角方/横杆，锚点数 ≤8，vertex parity 对齐防蝴蝶结）；中介态保持 100-300ms（背景在此窗内完成更换）；展开段 250-400ms 从中介形长出新形状；质心漂移 ≤10% 画幅、颜色在中介态完成插值；中介形全片固定取风格基础形（翻译官要脸熟）；一缝只走 1 个主形状',
+    applicableTo: ['图标', '图像', '全场景'],
+    narrationSync: '收敛起点对齐前话题收束词，展开完成帧对齐新概念名词读出；中介态跨在两句之间的换气处',
+    forbidden: ['起止形状语义相关且轮廓简单仍绕道中介（直接用 trn-shape-morph）', '中介态停留超过 300ms（观众丢失连续感）', '中介形每缝换花样（中介的价值在稳定）', '同屏多个形状同时走中介（视觉噪音）'],
+    promptFragment: 'the outgoing shape collapses into a simple circle bridge, holds one beat while the scene swaps behind it, then blossoms into the incoming shape, complexity zeroed mid-flight',
+    gsapHint: 'flubber 两段：const toMid = interpolate(pathA, circlePath), toB = interpolate(circlePath, pathB)；tl.to(obj, { t: 1, duration: 0.32, ease: "power2.in", onUpdate: () => path.setAttribute("d", toMid(obj.t)) }).add(swapBg).to(obj2, { t: 1, duration: 0.32, ease: "power2.out", onUpdate: () => path.setAttribute("d", toB(obj2.t)) })（MorphSVG 则 morphSVG: circle 再 morphSVG: pathB）',
+    builtIn: true,
+  },
+  {
+    id: 'trn-iris-grow',
+    name: '光圈开合',
+    nameEn: 'Iris Close & Grow',
+    category: 'transition',
+    intent: '默片光圈标点的科普移植：圆形遮罩先向旧主体收缩闭合（世界收拢只剩它，最后一瞥），黑腰 1-2 帧，再从新主体位置生长开启——"聚焦告别→从新点重生"。用于对象告别与新对象引入、章节以"点"收束再以"点"展开、伏笔回收（收拢处与开启处呼应）。与 trn-wipe-mask 圆形变体的分工：那是单向一次扫过换景（方向语义），本预设是双段开合、圆心锚定两镜主体位置（位置语义），且带黑腰标点。',
+    energy: 'medium',
+    durationMs: { min: 600, max: 1200, recommended: 800 },
+    easing: 'power2.in（收拢段）→ power2.out（开启段，两段式）',
+    params: '收拢段 250-450ms：circle() 遮罩从全幅收缩至旧主体外接圆的 15-25% 再闭合，圆心锚旧主体；黑腰 1-2 帧（33-66ms，可用风格背景色代黑）；开启段 300-500ms 从新主体位置生长至全幅，圆心锚新主体；两圆心偏差大时收拢终点即视线交接点（观众视线跟圆心走）；遮罩边缘 0-4px 羽化，硬边更复古',
+    applicableTo: ['全场景', '图像', '图标'],
+    narrationSync: '收拢起点对齐告别语（"说完了它/到此为止"）；黑腰压在换气处；开启完成帧对齐新主体名词读出',
+    forbidden: ['圆心锚画面几何中心而非主体（光圈的意义就是"它"）', '黑腰超过 3 帧（变成压黑，请用 trn-dip-black）', '两侧主体无关却共用圆心（假连续）', '全片超过 2 次（复古标点稀缺才可爱）'],
+    promptFragment: 'a circular iris closes down onto the departing subject for one last look, blinks shut for a frame, then grows open from the new subject position, silent-film punctuation',
+    gsapHint: 'tl.fromTo(sceneA, { clipPath: "circle(150% at 62% 40%)" }, { clipPath: "circle(0% at 62% 40%)", duration: 0.35, ease: "power2.in" }).add(swapScene).fromTo(sceneB, { clipPath: "circle(0% at 38% 55%)" }, { clipPath: "circle(150% at 38% 55%)", duration: 0.4, ease: "power2.out" })（圆心各锚两镜主体；补 -webkit-clip-path）',
+    builtIn: true,
+  },
+  {
+    id: 'trn-whip-tilt',
+    name: '纵甩转场',
+    nameEn: 'Whip Tilt Transition',
+    category: 'transition',
+    intent: '甩镜的垂直/对角变体（水平版 trn-whip-pan 与 cam-whip-pan 已在库，本预设按纵轴补位）：画面沿垂直或 ≤45° 对角方向高速甩出，切点藏在纵向模糊峰值帧。垂直方向自带重力语义——向下甩=坠入下一层/更深处（地表→地核、宏观→微观），向上甩=跃升/升维（个体→群体、地面→太空）；跨尺度、跨层级上下文切换的高能出口。',
+    energy: 'high',
+    durationMs: { min: 265, max: 530, recommended: 330 },
+    easing: 'power2.in（出侧）→ power3.out（入侧，跨缝对拼）',
+    params: '总 8-16 帧（典型 10 帧=切点前 5 后 5）；两侧甩动方向一致（角度差 ≤15°，向下甩接向下入）；方向模糊沿运动轴（垂直甩=纵向条纹，blur length 50-250）；切点两侧模糊量级相同、亮度接近；可叠 10-15% 整幅位移余量；与 trn-whip-pan/cam-whip-pan 共用甩镜族频率纪律（一分钟 ≤3 次、相邻缝不连用、并计高能配额）',
+    applicableTo: ['全场景'],
+    narrationSync: '甩切帧对齐纵向跳转语（"往下看/深入地底/飞出大气层"）的语气重拍，与 whoosh 同帧（甩下音高下行、甩上上行）',
+    forbidden: ['与水平甩镜相邻连用（轴向乱跳，前庭抗议）', '两侧甩动方向相反（甩上接甩下，动量断裂）', '无模糊裸甩（速度没有证据）', '方向与语义相逆（讲"深入地下"却向上甩）'],
+    promptFragment: 'the frame whips vertically out of view in about five frames, the cut buried inside the vertical motion blur peak, and the next scene whips in along the same downward direction',
+    gsapHint: 'tl.to(sceneA, { yPercent: -140, duration: 0.17, ease: "power2.in" }).fromTo(sceneB, { yPercent: 140 }, { yPercent: 0, duration: 0.16, ease: "power3.out" })（切点处 swap；纵向模糊用 SVG feGaussianBlur stdDeviation Y≫X，峰值与切点帧重合）',
+    builtIn: true,
+  },
+  {
+    id: 'trn-splitslide-panel',
+    name: '分屏条带推移',
+    nameEn: 'Split Panel Slide',
+    category: 'transition',
+    intent: '解构式接力：旧景裂成 2-4 条平行条带，相邻条带反向（或同向错峰 2-4 帧）滑出画外，条带背后的新景整幅静置显现——比整体推移多一层"拆解-揭示"的图形趣味。用于并列话题的版式化切换、成分/图层/结构概念的点题（"它由三部分组成"裂三条正好呼应）、编辑部风格的章节缝。与 trn-push 的分工：push 是两景刚体单矢量同动（空间相邻语义），本预设旧景被拆解退场、新景被动揭示（结构语义）。',
+    energy: 'medium',
+    durationMs: { min: 400, max: 700, recommended: 530 },
+    easing: 'power3.inOut（条带主运动，错峰 2-4 帧）',
+    params: '条带 2-4 条（>4 条即百叶窗）、等宽或按构图不等宽；相邻条带反向滑出，或同向错峰 66-133ms（2-4 帧）；滑动距离=自身跨度的 100-120%（出画干净）；新景整幅垫底静置，或以 3-5% 反向微视差衬深度；条带缝可留 2-4px 分隔线（版式风格）；条带走向顺读序或垂直于旧景主导动线；条带数量与叙事数字对应时优先取该数',
+    applicableTo: ['全场景', '卡片', '图像'],
+    narrationSync: '起裂帧对齐列举/结构词（"分成三层/另一方面"）；全部条带出画完成于下一句主语读出之前',
+    forbidden: ['条带超过 4 条（碎成百叶窗 PPT 感）', '条带带回弹（解构要干脆，出画不回头）', '条带数量与方向无叙事动机（裂三条要对得上"三"）', '与 trn-push 相邻连用（同族推移语法口吃）'],
+    promptFragment: 'the old scene splits into three parallel panels that slide away in alternating directions two frames apart, revealing the next scene resting quietly behind, deconstruction as punctuation',
+    gsapHint: 'strips.forEach((s, i) => tl.to(s, { xPercent: i % 2 ? 112 : -112, duration: 0.4, ease: "power3.inOut" }, i * 0.08))（旧景快照按 clip-path 裁成 2-4 份；新景整幅垫底，可加 gsap.from(sceneB, { xPercent: -4, duration: 0.45 }) 微视差）',
+    builtIn: true,
+  },
+  {
+    id: 'trn-liquid-swipe',
+    name: '液态波扫',
+    nameEn: 'Liquid Wave Swipe',
+    category: 'transition',
+    intent: '有表面张力的液体前缘扫过换景：波峰前缘持续形变脉动、边缘甩出液滴又被吸回（Gaussian Blur 30-50 + Levels 压 Alpha 的液面张力技法），扫过之处旧景变新景。专供液体/生物/化学/海洋语境的章节切换——转场材质与主题同源（讲水就用水擦）。与 trn-wipe-mask 波浪形变体的分工：那是静态波形遮罩单次扫过（形状语义），本预设前缘是活的液面（材质语义），慢 30-50%、贵在表面张力的边缘表演。',
+    energy: 'medium',
+    durationMs: { min: 500, max: 1000, recommended: 700 },
+    easing: 'power2.inOut（波体推进）；前缘波峰叠 sine.inOut 脉动',
+    params: '液面沿一侧推进 15-30 帧；前缘带 2-3 个波峰、相位差约 1/3 周期脉动（振幅为前缘跨度 4-8%）；液感管线=Gaussian Blur 30-50px + Alpha Levels 压边（把模糊边界重新压出锐利液缘，靠近的形体自动融并）；可甩出 2-4 颗液滴、150ms 内被吸回或出画；液体色取下一景主色或强调色（色彩预告）；全覆盖帧内完成换景',
+    applicableTo: ['全场景', '图像'],
+    narrationSync: '起扫对齐液体/流动语义词（"流入/渗透/浸泡"）；全覆盖帧压在句读上，新景在液面退出前已就位',
+    forbidden: ['干燥/机械语境使用（材质与主题脱钩，沦为花哨 wipe）', '前缘不形变（退化成 trn-wipe-mask 波浪版）', '液滴甩出后既不回收也不出画（画面残渣）', '一片超过 2 次（材质转场重复即腻）'],
+    promptFragment: 'a liquid wave with a pulsing surface-tension front sweeps across the frame, tiny droplets flung out and reabsorbed, the new scene revealed inside the fluid edge',
+    gsapHint: 'SVG 波形 path 外包 filter: blur(38px) + feComponentTransfer 压 Alpha（液缘锐化）；tl.to(wave, { xPercent: 110, duration: 0.7, ease: "power2.inOut" }) 同时波峰子路径 gsap.to(crest, { y: 12, duration: 0.23, ease: "sine.inOut", yoyo: true, repeat: 2 })（全覆盖帧 swap 场景）',
+    builtIn: true,
+  },
+  {
+    id: 'trn-invis-luma',
+    name: '明度隐形切',
+    nameEn: 'Invisible Luminance Cut',
+    category: 'transition',
+    intent: '隐形剪辑的明度变体（invisible cut 三藏法：前景遮挡→trn-occlusion-wipe 已有、甩动模糊→whip 族已有，本预设补"进出极暗/极亮环境"）：前镜运动自然推向一块画内合法明度源（阴影、门洞、隧道、灯泡、过曝天空），画面被同一明度吞没 ≥90% 的 2-4 帧内完成切换，后镜从同族明度中自然退出——观众知道换了景，却指不出切点。伪一镜到底、时空平滑跳跃的核心缝。',
+    energy: 'medium',
+    durationMs: { min: 400, max: 800, recommended: 530 },
+    easing: 'power2.in（没入段）→ power2.out（退出段，两段式）',
+    params: '没入段 200-400ms：镜头推近或主体逼近画内合法明度源，画面 ≥90% 被同一明度覆盖；腰窗 2-4 帧内 0 帧硬切；退出段 150-300ms 从同族明度中拉出（暗接暗、亮接亮，两侧明度差 ≤10%）；两侧运动矢量同向（没入的动量在退出时延续）；明度源必须是场景内合法元素——凭空压黑请用 trn-dip-black',
+    applicableTo: ['全场景', '图像'],
+    narrationSync: '腰帧压在句读或换气处；语流可跨缝连续不打断——隐形缝的价值正在于叙述不停',
+    forbidden: ['明度源凭空出现（无动机变暗=劣化版压黑）', '两侧明度不同族（暗进亮出，切点自曝）', '覆盖不足 90% 就切（穿帮）', '当作显式章节标点使用（那是 trn-dip-black 的职权，本预设是隐形缝、零停顿）'],
+    promptFragment: 'the shot moves naturally into a legitimate dark doorway until darkness fills the frame, the cut hides inside two to four swallowed frames, and the next shot slides out of the same darkness',
+    gsapHint: 'tl.to(camWorld, { scale: 1.18, x: -80, duration: 0.3, ease: "power2.in" })（推向暗部，暗部层 autoAlpha 同窗升满）→ 腰帧 swap 场景 → gsap.from(camWorldB, { scale: 1.12, duration: 0.25, ease: "power2.out" })（同向矢量从暗中退出）',
+    builtIn: true,
+  },
+  {
+    id: 'trn-flip-card',
+    name: '卡面翻转',
+    nameEn: 'Card Flip Reveal',
+    category: 'transition',
+    intent: '"同一张卡的两面"：画面（或承载主体的卡片）绕垂直/水平轴 3D 翻转 180°，正面旧景、背面新景，90° 侧棱帧（卡片薄成一条线）即切换帧。正反关系自带语义——问题/答案、表象/真相、before/after、正方/反方；科普对照叙事的招牌标点。与 trn-push 的分工：push 是空间相邻（隔壁还有一间），翻转是同位对偶（这就是它的另一面）。',
+    energy: 'medium',
+    durationMs: { min: 400, max: 800, recommended: 600 },
+    easing: 'power2.in（0→90° 过棱加速）→ power2.out（90°→180° 出棱减速）',
+    params: '翻转 12-24 帧；绕垂直轴（左右对照）或水平轴（上下因果）；transformPerspective 800-1200px（<600px 畸变过凶）；90° 侧棱窗 1-2 帧=切换窗；全程可叠 2-4% scale 呼吸（翻起微胀、落定归一）增加实体感；背面内容预先镜像校正（翻过来不能是反字）；一缝只翻一张主卡',
+    applicableTo: ['全场景', '卡片', '图像'],
+    narrationSync: '起翻对齐对照词（"但反过来看/答案是"）的重读音节；落定帧对齐背面内容名词读出',
+    forbidden: ['翻转超过 180°（转圈是炫技不是对照）', '两面内容无对偶关系（翻转语义=正反，无对偶请换别的缝）', '无 perspective 的纯 scaleX 压扁翻转（假 3D 纸片感）', '连续翻多张（扑克魔术感）'],
+    promptFragment: 'the scene flips like a card around its vertical axis, edge-on at ninety degrees where the swap hides, and settles to reveal the answer printed on its back side',
+    gsapHint: 'tl.to(card, { rotationY: 90, scale: 1.03, duration: 0.3, ease: "power2.in", transformPerspective: 1000 }).add(swapFace).to(card, { rotationY: 0, scale: 1, duration: 0.3, ease: "power2.out" })（swapFace 内容换为背面并预镜像；或双面 DOM + backface-visibility: hidden 直翻 rotationY: 180）',
+    builtIn: true,
+  },
+  {
+    id: 'trn-blink-cut',
+    name: '眨眼切',
+    nameEn: 'Blink Cut',
+    category: 'transition',
+    intent: '主观视点的时间跳跃逗号：上下两片软边弧形"眼睑"快速合拢（100-150ms）、闭合 1-2 帧内换景、再睁开（150-250ms）——模拟一次眨眼。语义是"一眨眼的工夫"：短程时间省略（等了一下午→下一镜）、第一人称视角的场景快换、顿悟/疲惫的主观状态外化。与 trn-dip-black 的分工：压黑是章节级句号（含黑场停顿 200-400ms），眨眼是句内逗号（总长 ≤500ms、零停顿、软边有机）。',
+    energy: 'medium',
+    durationMs: { min: 250, max: 500, recommended: 350 },
+    easing: 'power2.in（合拢）→ power3.out（睁开，两段式）',
+    params: '上下眼睑各覆画幅 50%+、边缘羽化 20-40px、带 5-8% 弧度（眼睑是弧不是直线，硬直边即百叶窗）；合拢 100-150ms；闭合腰 1-2 帧（33-66ms）内 0 帧换景；睁开 150-250ms（睁比合慢，人眼本性）；睁开后新景可带 2-4px 短暂失焦→清晰（刚睁眼的视觉）；连续使用间隔 ≥10s',
+    applicableTo: ['全场景'],
+    narrationSync: '闭合腰压在时间跳跃语（"转眼/回过神来"）的句读处；睁开完成对齐新场景首词读出',
+    forbidden: ['硬直边眼睑（百叶窗 PPT 感，必须软边带弧）', '闭合停留超过 3 帧（变压黑，主观感消失）', '非主观/非时间跳跃语境滥用（眨眼是第一人称标点）', '一分钟眨两次以上（观众替你眼干）'],
+    promptFragment: 'two soft curved eyelid shapes close from top and bottom within a tenth of a second, hold shut for a single blink frame, then open onto the new scene with a brief refocus',
+    gsapHint: 'tl.to([lidTop, lidBot], { yPercent: 0, duration: 0.12, ease: "power2.in" })（自 -100/100 合拢相接）.add(swapScene).to(lidTop, { yPercent: -105, duration: 0.2, ease: "power3.out" }, ">0.04").to(lidBot, { yPercent: 105, duration: 0.2, ease: "power3.out" }, "<")（眼睑层带大圆角与 blur(8px) 软边）',
+    builtIn: true,
+  },
+  {
+    id: 'trn-cover-card',
+    name: '卡片覆盖',
+    nameEn: 'Card Cover Slide',
+    category: 'transition',
+    intent: '层级式接力：新景作为一张实体卡片/纸页滑入盖住旧景——旧景原地不动、被动被覆盖，投影先于卡缘抵达宣告新层到来。与 trn-push 刚体互推（两景平级相邻）相对，覆盖是上下层级语义："新话题压在旧话题之上"（结论盖过程、答案盖问题、新证据压旧假设）；旧景仍在卡下的暗示让"压住而非取代"的语气成立。编辑部/档案/剪贴簿风格的默认章节缝。',
+    energy: 'medium',
+    durationMs: { min: 400, max: 670, recommended: 530 },
+    easing: 'power3.out（滑入覆盖，到位要稳——press 语义）',
+    params: '新景卡片沿读序或语义方向滑入（12-20 帧）；投影 8-16px 先行（比卡缘早 2-3 帧触达，宣告层级）；旧景被覆盖过程中降 10-20% 亮度并微缩 2-3%（被压感）；卡片落位可带 ≤2% 微过冲（纸张拍落）；卡缘可留 2-4px 纸边高光（版式风格）；覆盖完成即新景全幅接管',
+    applicableTo: ['全场景', '卡片', '图像'],
+    narrationSync: '起滑对齐压制语（"更重要的是/结论是"）；落位帧对齐新结论首词的重读音节，同帧可压一声轻纸拍',
+    forbidden: ['旧景同时移动（那是 trn-push；覆盖的要义是旧景被动）', '无投影平贴滑入（层级不可读，退化成 PPT 推入）', '卡片过冲超过 2%（纸张不是果冻）', '连续覆盖三层以上（观众记不清底下压着什么）'],
+    promptFragment: 'the new scene slides in as a physical card, its drop shadow arriving first, pressing down over the old scene which dims and shrinks slightly beneath it, topic over topic',
+    gsapHint: 'tl.to(old, { filter: "brightness(0.85)", scale: 0.975, duration: 0.4, ease: "power2.out" }, 0).from(card, { xPercent: 108, duration: 0.5, ease: "power3.out" }, 0)（card 带 box-shadow: -12px 0 24px rgba(0,0,0,.35)；落位过冲 ≤2%）',
+    builtIn: true,
+  },
+  {
+    id: 'cam-roll-whip',
+    name: '滚转甩切',
+    nameEn: 'Roll Whip Transition',
+    category: 'camera',
+    intent: '甩镜家族的旋转轴成员（平移轴已有水平 trn-whip-pan/cam-whip-pan 与垂直 trn-whip-tilt，本预设补镜轴滚转）：镜头绕镜轴急滚 15-30°，旋转模糊峰值帧藏切换，后镜带同向滚转残量被接住回正——世界被"拧"了一下。认知翻转、立场颠倒、失衡/眩晕语义的最高能出口（"整个理论被颠覆了"）；能量高于平移甩切一档。',
+    energy: 'high',
+    durationMs: { min: 265, max: 465, recommended: 330 },
+    easing: 'expo.in（滚出）→ expo.out（滚正，跨缝对拼）',
+    params: '出侧 4-7 帧滚 15-30°，同步 scale 105-110% 防露画布角；旋转模糊峰值帧=切换帧；入侧从同向残量（-15~-30°）滚正 4-7 帧；两侧旋转方向一致（顺时针出→顺时针入）；模糊用旋转模糊或 8-16px 高斯近似、峰值与切点重合；与 trn-whip-pan/trn-whip-tilt/cam-whip-pan/cam-crash-zoom 合并计高能运镜配额（全片 ≤2 次）',
+    applicableTo: ['全场景'],
+    narrationSync: '切换帧对齐反转词（"然而真相是/彻底反了"）的重读音节，与锐利 whoosh 同帧',
+    forbidden: ['两侧滚向相反（拧过去又拧回来，动量断裂）', '滚角超过 45°（前庭抗议，15-30° 足够）', '不叠 scale 防护露出画布角（穿帮）', '与其他甩镜/撞击变焦相邻连用（连环拧，观众晕眩）', '数据图表段使用（刻度被拧歪，读数作废）'],
+    promptFragment: 'the camera snap-rolls about twenty degrees around the lens axis, the cut vanishing inside the rotational blur peak, then the next shot rolls upright along the same twist direction',
+    gsapHint: 'tl.to(camWorld, { rotation: 22, scale: 1.08, duration: 0.14, ease: "expo.in" }).add(swapScene).fromTo(camWorldB, { rotation: -20, scale: 1.08 }, { rotation: 0, scale: 1, duration: 0.16, ease: "expo.out" })（模糊层 blur 8-16px 随角速度峰起落，峰值=切点帧）',
+    builtIn: true,
+  },
+]
+
+/**
+ * 转场语法包音效映射规则（结构与 sfx-map.ts SFX_RULES 对齐，主线合并注册）。
+ * 覆盖本包全部 10 个预设：8 条出声、2 条显式静默——明度隐形切与眨眼切的价值在"观众察觉不到缝"，
+ * 配声即标记切点、自曝手法（同 trn-eyeline/trn-ma-beat 纪律）。
+ * 前缀均不与既有 SFX_RULES/预设 id 交叠（trn-whip-tilt 全前缀注册，不影响 trn-whip-pan 的既有命中）。
+ */
+export const TRANSITION_SFX_RULES: SfxRule[] = [
+  {
+    prefix: 'trn-morph',
+    sfxType: 'shimmer',
+    anchor: '中介态换景窗（收敛完成→展开起点）',
+    durationHint: '300-600ms（跨中介窗居中）',
+    peakOffsetHint: '居中于中介态窗',
+    energy: 1,
+    gainDb: -18,
+    searchKeywords: 'soft shimmer morph blob swell transform',
+    note: '简形中介配柔和微光托住变形，可不配；收敛/展开两段不各配声（一缝一声）',
+  },
+  {
+    prefix: 'trn-iris',
+    sfxType: 'whoosh',
+    anchor: '收拢段→黑腰帧',
+    durationHint: '250-500ms',
+    peakOffsetHint: 'peak 对齐黑腰帧；开启段静默或极轻上行尾音',
+    energy: 1,
+    gainDb: -16,
+    searchKeywords: 'soft whoosh close aperture shutter vintage',
+    note: '开合一声定音：peak 藏黑腰；复古语境可换极轻胶片放映机采样',
+  },
+  {
+    prefix: 'trn-whip-tilt',
+    sfxType: 'whoosh',
+    anchor: '甩动最快点（=切点帧）',
+    durationHint: '250-500ms',
+    peakOffsetHint: 'peak 对齐切点帧；起播提前 10-20ms',
+    energy: 2,
+    gainDb: -10,
+    searchKeywords: 'sharp whoosh whip vertical fast swish',
+    note: '与 trn-whip-pan 同族纪律：包络贴速度曲线；甩下音高下行、甩上上行',
+  },
+  {
+    prefix: 'trn-splitslide',
+    sfxType: 'whoosh',
+    anchor: '起裂帧→末条带出画帧',
+    durationHint: '300-550ms（覆盖条带总窗）',
+    peakOffsetHint: 'peak 对齐首条带出画；文件头提前约 100ms',
+    energy: 1,
+    gainDb: -14,
+    searchKeywords: 'whoosh slide multi swish panel paper',
+    note: '整组条带一声，绝不逐条配（琐碎）；错峰条带由单声包络内的层次感代言',
+  },
+  {
+    prefix: 'trn-liquid',
+    sfxType: 'custom',
+    anchor: '波扫全程（起扫→全覆盖帧）',
+    durationHint: '500-900ms（≈波扫时长）',
+    peakOffsetHint: 'peak 对齐全覆盖帧；包络随波体推进渐强',
+    energy: 1,
+    gainDb: -14,
+    searchKeywords: 'water swish liquid flow wave splash soft',
+    note: '水声包络贴推进速度；液滴不逐颗配声；干燥语境禁用本预设遑论配水声',
+  },
+  {
+    prefix: 'trn-invis',
+    sfxType: 'custom',
+    anchor: '',
+    durationHint: '',
+    peakOffsetHint: '',
+    energy: 0,
+    gainDb: -40,
+    searchKeywords: '',
+    note: '隐形缝的价值在无缝：音效会标记切点、自曝手法；BGM 与环境声跨缝连续铺过（同 trn-eyeline 纪律）',
+  },
+  {
+    prefix: 'trn-flip',
+    sfxType: 'whoosh',
+    anchor: '90° 侧棱帧（=切换帧）',
+    durationHint: '200-400ms',
+    peakOffsetHint: 'peak 对齐侧棱帧；起播提前约 100ms',
+    energy: 1,
+    gainDb: -14,
+    searchKeywords: 'page turn flip whoosh card paper swish',
+    note: '翻卡一声：peak 藏侧棱切换帧；落定不另配声（纸拍语义已含在 whoosh 尾）',
+  },
+  {
+    prefix: 'trn-blink',
+    sfxType: 'custom',
+    anchor: '',
+    durationHint: '',
+    peakOffsetHint: '',
+    energy: 0,
+    gainDb: -40,
+    searchKeywords: '',
+    note: '眨眼是主观身体动作，配声出戏（人听不见自己眨眼）；需要余韵时睁开帧可压一声 -22dB 极轻 shimmer',
+  },
+  {
+    prefix: 'trn-cover',
+    sfxType: 'pop',
+    anchor: '卡片落位帧',
+    durationHint: '80-180ms',
+    peakOffsetHint: '0~+20ms 于落位帧',
+    energy: 1,
+    gainDb: -16,
+    searchKeywords: 'paper slap card place flick soft tap',
+    note: '滑入段静默、落位一声轻纸拍收束层级声明；投影先行不配声',
+  },
+  {
+    prefix: 'cam-roll',
+    sfxType: 'whoosh',
+    anchor: '旋转模糊峰值帧（=切换帧）',
+    durationHint: '250-450ms',
+    peakOffsetHint: 'peak 对齐切换帧；起播提前 10-20ms',
+    energy: 2,
+    gainDb: -10,
+    searchKeywords: 'sharp whoosh twist spin roll swish',
+    note: '滚转甩切必配锐利 whoosh（与甩镜族同纪律）；峰值藏切点，可带轻微多普勒拧转感',
+  },
+]

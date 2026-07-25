@@ -1,0 +1,76 @@
+/* 能量曲线对话框专用样式。令牌复用 globals.css；类名统一 energy- 前缀。 */
+
+.energy-body { padding: 16px 22px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+/* —— 运动库加载失败降级提示 —— */
+.energy-notice {
+  display: flex; align-items: center; gap: 8px; padding: 9px 12px;
+  background: #fdf7e9; border: 1px solid #ecdcb2; border-radius: 7px;
+  color: #8a6116; font-size: 12px; line-height: 1.5;
+}
+.energy-notice svg { flex: 0 0 auto; color: var(--warning); }
+.energy-notice span { flex: 1; min-width: 0; }
+.energy-notice .button { min-height: 26px; padding: 0 10px; font-size: 11px; }
+
+/* —— 主视图：SVG 折线 —— */
+.energy-chart-wrap { display: flex; flex-direction: column; gap: 6px; background: #f7fafa; border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px 8px; }
+.energy-hoverbar { min-height: 18px; color: #39454a; font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.energy-hoverbar-idle { color: var(--muted); font-weight: 500; }
+.energy-chart { width: 100%; height: auto; display: block; }
+
+.energy-band { fill: rgba(17, 168, 190, .09); }
+.energy-band-label { fill: #4b98a5; font-size: 10px; font-weight: 650; }
+.energy-grid { stroke: #e3ebec; stroke-width: 1; }
+.energy-guide { stroke: #ccd9db; stroke-width: 1; stroke-dasharray: 4 4; }
+.energy-axis-label { fill: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.energy-line { fill: none; stroke: #8aa9b1; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+
+/* 数据点三档着色：低 <55 青 / 中 55-69 橙 / 高 ≥70 红 */
+.energy-dot { stroke: #fff; stroke-width: 1.5; cursor: pointer; }
+.energy-dot-low { fill: var(--accent); }
+.energy-dot-mid { fill: #d98324; }
+.energy-dot-high { fill: var(--danger); }
+
+/* —— 统计条 —— */
+.energy-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.energy-stat { padding: 10px 12px; background: #f7fafa; border: 1px solid var(--line); border-radius: 7px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.energy-stat small { color: var(--muted); font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.energy-stat strong { font-size: 17px; font-weight: 760; color: var(--ink); font-variant-numeric: tabular-nums; }
+.energy-stat-score { background: #eefafc; border-color: #bfe5eb; }
+.energy-stat-score small { color: var(--accent-dark); }
+.energy-stat-score strong { font-size: 26px; color: var(--accent-dark); line-height: 1.1; }
+
+/* —— 全绿空状态 —— */
+.energy-pass { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 34px 20px; text-align: center; color: #1d7a52; background: #e8f6ef; border: 1px solid #cfeadd; border-radius: 7px; }
+.energy-pass strong { font-size: 14px; font-weight: 720; }
+.energy-pass span { max-width: 520px; color: #3f6f58; font-size: 11px; line-height: 1.7; }
+
+/* —— findings 分组列表（对齐 pacing.css 视觉） —— */
+.energy-group { display: flex; flex-direction: column; gap: 7px; }
+.energy-group-title { margin: 2px 0 0; font-size: 12px; font-weight: 750; color: #49545a; }
+.energy-finding-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.energy-finding { display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.energy-finding-warn { background: #fdf7e9; border-color: #ecdcb2; }
+.energy-finding-info { background: #eef5fb; border-color: #c9dff0; }
+
+.energy-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.energy-badge svg { flex: 0 0 auto; }
+.energy-badge-warn { color: var(--warning); }
+.energy-badge-info { color: #2c5eb3; }
+
+.energy-finding-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.energy-finding-where { display: flex; align-items: baseline; gap: 8px; color: #39454a; font-size: 12px; }
+.energy-finding-where b { font-weight: 750; }
+.energy-finding-detail { margin: 0; color: #39454a; font-size: 12px; line-height: 1.6; word-break: break-word; }
+
+/* —— 空项目 —— */
+.energy-empty { padding: 34px 20px; text-align: center; color: var(--muted); font-size: 12px; background: #f7fafa; border: 1px dashed var(--line); border-radius: 7px; }
+
+/* —— 底部说明 —— */
+.energy-footnote { position: sticky; bottom: 0; z-index: 2; margin: 0; padding: 11px 22px; background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+
+@media (max-width: 720px) {
+  .energy-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .energy-stat-score { grid-column: 1 / -1; }
+  .energy-finding { flex-wrap: wrap; }
+}

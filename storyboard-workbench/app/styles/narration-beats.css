@@ -1,0 +1,188 @@
+/* V3 配音驱动动画（配音与节拍对话框 / 分镜表配音 chip）专用样式。
+   令牌复用 globals.css；接线方式与 v2-seam-audio-style.css 相同：由消费组件直接 import。
+   强调色/警示色一律走 var(--accent)/var(--warning)/var(--danger) 或其 rgba 弱化，暗色主题下可整体替换令牌。 */
+
+/* ---------- 对话框骨架 ---------- */
+.narration-form { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 16px; }
+.narration-section { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.narration-section:first-of-type { padding-top: 0; border-top: 0; }
+.narration-section h3 { margin: 0; font-size: 13px; }
+.narration-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.narration-section-head-actions { display: flex; gap: 6px; }
+.narration-section-head-actions .button { min-height: 28px; padding: 0 10px; font-size: 11px; }
+.narration-section-lead { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.narration-empty-hint {
+  margin: 0; padding: 16px 12px; text-align: center; color: var(--muted); font-size: 12px;
+  border: 1px dashed var(--line); border-radius: 6px; background: rgba(20, 24, 27, .02);
+}
+
+.narration-form input, .narration-form select {
+  width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel); color: var(--ink); padding: 8px 9px; font-size: 12px;
+}
+.narration-form input:disabled, .narration-form select:disabled { opacity: .55; cursor: not-allowed; }
+.narration-form input:focus, .narration-form select:focus {
+  border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px rgba(17, 168, 190, .14);
+}
+
+/* ---------- 配音状态与操作 ---------- */
+.narration-status {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 9px 12px;
+  border: 1px solid var(--line); border-radius: 6px; background: rgba(20, 24, 27, .03);
+  color: var(--ink); font-size: 12px;
+}
+.narration-status strong { font-weight: 750; }
+.narration-status-pending { color: var(--accent-dark); }
+.narration-stale {
+  margin: 0; padding: 8px 11px; border: 1px solid rgba(196, 61, 61, .35); border-radius: 6px;
+  background: rgba(196, 61, 61, .08); color: var(--danger); font-size: 12px; line-height: 1.6;
+}
+.narration-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.narration-voice { display: flex; flex-direction: column; gap: 5px; width: 200px; color: var(--muted); font-size: 11px; font-weight: 650; }
+.narration-upload { cursor: pointer; }
+.narration-upload input { display: none; }
+.narration-upload-disabled { opacity: .5; pointer-events: none; }
+.narration-player { width: 100%; }
+.narration-tail { display: flex; flex-direction: column; gap: 5px; max-width: 360px; color: var(--muted); font-size: 11px; font-weight: 650; }
+.narration-tail small { color: var(--muted); font-size: 10px; font-weight: 500; line-height: 1.5; }
+
+/* ---------- 词条时间轴 ---------- */
+.word-chip-flow { display: flex; flex-wrap: wrap; gap: 5px; max-height: 190px; overflow: auto; padding: 2px; }
+.word-chip {
+  display: inline-flex; align-items: baseline; gap: 5px; padding: 3px 9px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink);
+  font-size: 12px; line-height: 1.5; cursor: pointer;
+  transition: border-color 130ms ease, background 130ms ease, color 130ms ease;
+}
+.word-chip small { color: var(--muted); font: 9px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.word-chip:hover { border-color: var(--accent); color: var(--accent-dark); }
+/* 当前播放词高亮：accent 弱化 20% 作底 */
+.word-chip-active { background: rgba(17, 168, 190, .2); border-color: var(--accent); color: var(--accent-dark); }
+.word-chip-active small { color: var(--accent-dark); }
+
+/* ---------- 节拍时间轴（0→durationMs+tailMs 横轴，纯 div/CSS） ---------- */
+.beat-timeline { display: flex; flex-direction: column; gap: 4px; }
+.beat-timeline-track {
+  position: relative; height: 52px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--panel);
+}
+/* 词块：accent 弱化作底（同 word-chip-active 取色思路） */
+.beat-timeline-word {
+  position: absolute; top: 6px; height: 18px; z-index: 2; pointer-events: none;
+  background: rgba(17, 168, 190, .13); border: 1px solid rgba(17, 168, 190, .28); border-radius: 3px;
+  color: var(--accent-dark); font-size: 9px; line-height: 16px; text-align: center;
+  white-space: nowrap; overflow: hidden;
+}
+.beat-timeline-word-active { background: rgba(17, 168, 190, .34); }
+/* 呼吸带：词间 >400ms 停顿，muted 弱化浅灰 */
+.beat-timeline-breath { position: absolute; top: 0; bottom: 0; z-index: 1; background: rgba(109, 119, 125, .12); }
+/* 密度警示区：1s 窗口 >2 事件，warning 弱化作底 */
+.beat-timeline-density {
+  position: absolute; top: 0; bottom: 0; z-index: 3; pointer-events: none;
+  background: rgba(196, 123, 31, .16);
+  border-left: 1px dashed rgba(196, 123, 31, .5); border-right: 1px dashed rgba(196, 123, 31, .5);
+}
+.beat-timeline-playhead { position: absolute; top: 0; bottom: 0; width: 2px; z-index: 5; pointer-events: none; background: var(--accent); }
+.beat-marker {
+  position: absolute; top: 32px; z-index: 6; width: 12px; height: 12px; padding: 0;
+  border: 2px solid var(--panel); border-radius: 50%; transform: translateX(-50%);
+  cursor: pointer; box-shadow: 0 0 0 1px rgba(20, 24, 27, .2);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.beat-marker:hover { transform: translateX(-50%) scale(1.3); }
+.beat-marker-selected { box-shadow: 0 0 0 2px var(--accent); }
+/* action 分色：就近取现有令牌与项目分类徽章色值（--warning/--danger/--accent/--muted + narration-chip 系） */
+.beat-marker-enter, .beat-dot-enter { background: #1c7a58; }
+.beat-marker-emphasize, .beat-dot-emphasize { background: var(--warning); }
+.beat-marker-exit, .beat-dot-exit { background: var(--danger); }
+.beat-marker-camera, .beat-dot-camera { background: #3d5aa8; }
+.beat-marker-count, .beat-dot-count { background: #6a55a3; }
+.beat-marker-swap, .beat-dot-swap { background: var(--accent); }
+.beat-marker-draw, .beat-dot-draw { background: var(--muted); }
+.beat-timeline-scale { display: flex; justify-content: space-between; color: var(--muted); font: 9px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+/* ---------- 点词插拍菜单（词 chip 右键/长按，内联轻量实现） ---------- */
+.word-beat-menu-backdrop { position: fixed; inset: 0; z-index: 120; }
+.word-beat-menu {
+  position: fixed; z-index: 121; min-width: 136px; display: flex; flex-direction: column; padding: 5px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 7px; box-shadow: var(--shadow);
+}
+.word-beat-menu-title { margin-bottom: 3px; padding: 4px 8px 6px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+.word-beat-menu button {
+  display: flex; align-items: center; gap: 7px; padding: 6px 8px; border: 0; border-radius: 5px;
+  background: transparent; color: var(--ink); font-size: 12px; text-align: left; cursor: pointer;
+}
+.word-beat-menu button:hover { background: rgba(17, 168, 190, .1); }
+.beat-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; }
+
+/* ---------- 节拍表格 ---------- */
+.beat-head, .beat-row {
+  display: grid; grid-template-columns: 86px 96px minmax(0, 1.1fr) 150px 132px minmax(0, 1fr) 30px;
+  gap: 6px; align-items: center;
+}
+.beat-head { color: var(--muted); font-size: 10px; font-weight: 700; }
+.beat-row-selected { background: rgba(17, 168, 190, .08); box-shadow: 0 0 0 1px var(--accent); border-radius: 6px; }
+.beat-at-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* 两类时机标签：相对最近词起点的偏移（预载/撞拍），超合理区间用警示色 */
+.beat-offset-tag { color: var(--muted); font: 9px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; }
+.beat-offset-warn { color: var(--warning); font-weight: 700; }
+.beat-lint-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.beat-lint-item {
+  padding: 7px 10px; border: 1px solid rgba(196, 123, 31, .4); border-radius: 6px;
+  background: rgba(196, 123, 31, .08); color: var(--warning); font-size: 11px; line-height: 1.5;
+}
+
+/* ---------- 分镜表：配音 / 节拍 chip ---------- */
+.motion-cell-wrap { display: flex; flex-direction: column; gap: 4px; height: 174px; }
+.motion-cell-wrap .motion-cell { flex: 1; min-height: 0; height: auto; overflow: hidden; }
+.narration-cell {
+  flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 6px;
+  border: 0; border-radius: 5px; background: transparent; cursor: pointer; text-align: left;
+  transition: background 130ms ease;
+}
+.narration-cell:hover { background: rgba(17, 168, 190, .08); box-shadow: inset 0 0 0 1px rgba(17, 168, 190, .3); }
+.narration-chip-none { border-style: dashed; color: var(--muted); }
+.narration-chip-none i { background: rgba(109, 119, 125, .14); color: var(--muted); }
+.narration-chip-pending { color: var(--accent-dark); }
+.narration-chip-pending i { background: rgba(17, 168, 190, .16); color: var(--accent-dark); }
+.narration-chip-unaligned i { background: rgba(61, 90, 168, .14); color: #3d5aa8; }
+.narration-chip-ready i { background: rgba(28, 122, 88, .16); color: #1c7a58; }
+/* 对齐过期：橙色警示 */
+.narration-chip-stale { border-color: rgba(196, 123, 31, .55); color: var(--warning); }
+.narration-chip-stale i { background: rgba(196, 123, 31, .2); color: var(--warning); }
+.narration-chip-beats i { background: rgba(61, 90, 168, .14); color: #3d5aa8; }
+
+/* ---------- 节拍预览器（9:16 迷你舞台，rAF 驱动内联位姿实时预演，不渲染视频） ---------- */
+.beat-preview { display: flex; gap: 14px; align-items: flex-start; }
+.beat-preview-stage {
+  position: relative; flex: 0 0 auto; width: 180px; height: 320px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 8px;
+  /* 深色底：--ink 作舞台背景，三层占位块用 accent / 白面板 / muted 令牌着色 */
+  background: var(--ink);
+}
+.beat-preview-layer {
+  position: absolute; left: 10%; right: 10%; display: flex; align-items: center; justify-content: center;
+  border-radius: 4px; will-change: transform, opacity;
+}
+.beat-preview-layer-title { top: 8%; height: 11%; background: var(--accent); }
+.beat-preview-layer-main { top: 31%; height: 34%; background: rgba(255, 255, 255, .92); box-shadow: inset 0 0 0 1px rgba(216, 224, 226, .5); }
+.beat-preview-layer-note { bottom: 8%; height: 8%; background: rgba(109, 119, 125, .6); }
+.beat-preview-target { max-width: 92%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 9px; font-weight: 650; }
+.beat-preview-layer-title .beat-preview-target { color: #fff; }
+.beat-preview-layer-main .beat-preview-target { color: var(--ink); }
+.beat-preview-layer-note .beat-preview-target { color: rgba(255, 255, 255, .88); }
+.beat-preview-clock {
+  position: absolute; right: 6px; bottom: 5px; color: rgba(255, 255, 255, .62);
+  font: 9px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.beat-preview-side { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.beat-preview-side .button { min-height: 28px; padding: 0 10px; font-size: 11px; }
+.beat-preview-hint { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+@media (max-width: 720px) {
+  .beat-head { display: none; }
+  .beat-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 30px; }
+  .narration-actions { flex-direction: column; align-items: stretch; }
+  .narration-voice { width: 100%; }
+  .beat-preview { flex-direction: column; }
+}

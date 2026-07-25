@@ -1,0 +1,7 @@
+/* Dialog 无障碍配套样式(globals.css 禁改,新增样式集中在此) */
+
+/* 对话框打开期间锁定背景滚动;Dialog 组件按计数加减该 class,支持多层叠开 */
+body.dialog-scroll-lock { overflow: hidden; }
+
+/* 面板本身作为兜底焦点位(tabIndex=-1)时不画对焦环——面板不是可交互控件 */
+.dialog-panel:focus { outline: none; }

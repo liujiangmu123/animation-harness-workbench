@@ -1,0 +1,56 @@
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+build/
+coverage/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local state and generated output
+.storyboard-data/
+.gitnexus/
+.worktrees/
+scenes/
+renders/
+final.mp4
+auto-test/
+tests/
+test-results/
+playwright-report/
+*.log
+*.err
+tmp/
+temp/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Research checkouts and local references
+references/open-source/
+codex-storyboard-upstream/
+
+# Screenshots, demos, source media, and rendered media
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.avif
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.pdf
+*.ico
+
+# Test-only configuration
+vitest.config.*
+vitest.setup.*
+
+# OS files
+.DS_Store
+Thumbs.db
